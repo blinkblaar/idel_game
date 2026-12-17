@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strandgut</title>
+<style>html,body{margin:0;background:#0c1d22;height:100%}</style></head>
+<body>
+<script>
+// Start-Lader der Android-App. Das Spiel ist fest eingebaut (game.html) und läuft immer offline.
+// Ist im Hintergrund eine neuere Version von GitHub Pages geladen worden, wird beim Start diese genutzt.
+// Alles läuft unter derselben Adresse (https://localhost), deshalb bleibt der Spielstand immer erhalten.
+(function(){
+  var REMOTE='https://blinkblaar.github.io/idel_game/game.html';
+  function stamp(h){var m=/<!--sgv:(\d+)-->/.exec(h||'');return m?+m[1]:0;}
+  var UPDATER='<script>setTimeout(function(){try{'
+   +'fetch("'+REMOTE+'?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
+   +'var m=/<!--sgv:(\\d+)-->/.exec(t);if(!m||t.indexOf("</html>")<0)return;'
+   +'var c=/<!--sgv:(\\d+)-->/.exec(localStorage.getItem("sg_app_html")||"");'
+   +'if(!c||+m[1]>+c[1])localStorage.setItem("sg_app_html",t);'
+   +'}).catch(function(){});}catch(e){}},4000);<\/script>';
+  function start(html){
+    html=html.replace(/<\/body>\s*<\/html>\s*$/i,UPDATER+'</body></html>');
+    document.open();document.write(html);document.close();
+  }
+  fetch('game.html').then(function(r){return r.text();}).then(function(bundled){
+    var cached=null;try{cached=localStorage.getItem('sg_app_html');}catch(e){}
+    start(cached&&stamp(cached)>stamp(bundled)?cached:bundled);
+  });
+})();
+</script></body></html>

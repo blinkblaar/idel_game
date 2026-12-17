@@ -3,7 +3,6 @@
   "appName": "Strandgut",
   "webDir": "dist",
   "server": {
-    "url": "https://blinkblaar.github.io/idel_game/",
     "androidScheme": "https",
     "cleartext": false
   },
