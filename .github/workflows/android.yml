@@ -1,0 +1,43 @@
+name: Android-APK bauen
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'capacitor.config.json', 'package.json', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: scripts/build-web.sh
+      - run: npx cap sync android
+      - name: APK bauen
+        working-directory: android
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Strandgut.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Strandgut-apk
+          path: Strandgut.apk
+      - name: Als Release „apk-latest“ bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-latest --cleanup-tag --yes || true
+          gh release create apk-latest Strandgut.apk --title "Strandgut APK (aktuell)" \
+            --notes "Neueste Android-Testversion. Datei Strandgut.apk herunterladen und installieren."

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Strandgut</string>
+    <string name="title_activity_main">Strandgut</string>
+    <string name="package_name">de.blinkblaar.strandgut</string>
+    <string name="custom_url_scheme">de.blinkblaar.strandgut</string>
+</resources>
