@@ -13,6 +13,10 @@ import sys
 s = open("web-src/index.html", encoding="utf-8").read()
 assert "</head>" in s and "</body>" in s
 stamp = "<!--sgv:%s-->" % sys.argv[1]
+import re
+# Google-Fonts-Links durch lokale Schrift ersetzen (offline nutzbar)
+s = re.sub(r'<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>', '', s)
+s = s.replace("</head>", '<link rel="stylesheet" href="fonts/fonts.css"></head>', 1)
 plain = s.replace("</head>", stamp + "</head>", 1)
 open("dist/game.html", "w", encoding="utf-8").write(plain)
 head = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c1d22">'
@@ -23,6 +27,7 @@ pwa = plain.replace("</head>", head + "</head>", 1)
 i = pwa.rfind("</body>")
 open("dist/index.html", "w", encoding="utf-8").write(pwa[:i] + sw + pwa[i:])
 PY
+cp -r web-src/fonts dist/fonts
 cp web-src/manifest.webmanifest web-src/sw.js web-src/icon-192.png web-src/icon-512.png dist/
 sed -i "s/__VERSION__/$VERSION/" dist/sw.js
 if [ "${APP:-0}" = "1" ]; then
