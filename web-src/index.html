@@ -22,6 +22,7 @@
 html{font-size:clamp(11px,3.4vh,18px);height:100%}
 body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--body);font-weight:600;overflow:hidden}
 canvas{image-rendering:auto}
+#ssys{width:100%;height:auto;display:block}
 #app{height:100%;display:grid;grid-template-columns:5.2rem 1fr;grid-template-rows:2.9rem 1.7rem 1fr;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 #rail{grid-row:1/4;background:var(--ink);border-right:.2rem solid var(--edge);display:flex;flex-direction:column;gap:.3rem;padding:.4rem .3rem;overflow-y:auto}
 #rail button{background:var(--card);border:.15rem solid var(--edge);border-radius:.6rem;padding:.18rem 0 .15rem;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--muted);font-family:var(--pix);font-weight:700;font-size:.62rem;cursor:pointer;box-shadow:0 .2rem 0 #0a1518;position:relative}
@@ -442,7 +443,7 @@ function fresh(){
   const res={};RES.forEach(r=>res[r.k]=0);
   return {v:1,cr:0,data:0,res,mine,train,tools:{},veh:{},gear:{},ship:{},made:{},busy:{},
     fight:{zone:0,kills:0,hp:0,max:0,php:0,gap:0,lose:0,cleared:[],best:0,total:0,j:0,kz:[],runk:0,kind:null,aff:[],sh:0,shMax:0,wt:0,wbq:false},
-    cards:{},map:0,ap:0,perks:{},planet:1,tot:0,lastSeen:Date.now(),mis:0,logb:[],seen:{},rep:{kes:0,orb:0},stk:{},pity:0,intro:false,buff:0,lab:{},drones:[],pmod:'',core:0,st:{kills:0,elites:0,wb:0,bosses:0,mined:0,crafts:0,trades:0,anoms:0,time:0,scans:0,jumps:0},daily:null,streak:0,wbAt:{},wbK:{},oc:{cd:0,act:0},deckOn:false,room:{},seeds:{},plants:{},beds:[]};
+    cards:{},map:0,ap:0,perks:{},planet:1,tot:0,lastSeen:Date.now(),mis:0,logb:[],seen:{},rep:{kes:0,orb:0},stk:{},pity:0,intro:false,buff:0,lab:{},drones:[],pmod:'',core:0,st:{kills:0,elites:0,wb:0,bosses:0,mined:0,crafts:0,trades:0,anoms:0,time:0,scans:0,jumps:0},daily:null,streak:0,wbAt:{},wbK:{},oc:{cd:0,act:0},hull:100,rp:{amt:0,t:0,tot:0},deckOn:false,room:{},seeds:{},plants:{},beds:[]};
 }
 function merge(b,o){
   if(!o||typeof o!=='object')return b;
@@ -502,17 +503,35 @@ const nFight=()=>G.drones.filter(d=>d.t==='fight').length;
 function cardLv(i){const n=G.cards[i]||0;return n>=20?4:n>=8?3:n>=3?2:n>=1?1:0;}
 function cardBon(t){let s=0;for(let i=0;i<ZONES.length;i++)if(i%4===t)s+=CB[cardLv(i)];return s;}
 function gtier(l){return G.gear[l]||0;}
-function planetMul(){return Math.pow(2.6,G.planet-1);}
+const PM=3.5;
+const CE=0.5;
+function costMul(){return Math.pow(planetMul(),CE);}
+function planetMul(){return Math.pow(PM,(G.planet-1)%SYSP)*Math.pow(3,sysIdx(G.planet));}
+const jumpDmg=p=>40+4*((p-1)%SYSP);
+const hf=()=>G.hull>=50?1:0.6+0.008*G.hull;
+function repCost(a){return {cr:Math.ceil(80*a*costMul()),scrap:Math.ceil(20*a),titan:Math.ceil(2*a*(1+sysIdx(G.planet)))};}
+function repTime(a){return a*9.6*Math.max(0.2,1-0.06*G.drones.length-0.04*labL('t1'));}
+function repStart(a){a=Math.min(Math.floor(a),Math.floor(100-G.hull));if(a<1||G.rp.amt>0)return false;const c=repCost(a);if(!costOk({cost:c}))return false;pay({cost:c});const t=repTime(a);G.rp={amt:a,t,tot:t};return true;}
+function finishGoal(){
+  const miss=CRAFT.filter(c=>c.cat==='ship'&&!G.ship[c.k]);
+  if(miss.length)return 'Baue die fehlenden Schiffsmodule: '+miss.map(c=>c.n).join(', ');
+  const n=G.fight.cleared.filter(Boolean).length;
+  if(!G.fight.cleared[6])return `Sichere alle Zonen von ${planetName(G.planet)} (${n}/7)`;
+  const need=jumpDmg(G.planet)+5;
+  if(G.hull<need)return `Repariere den Rumpf (${Math.floor(G.hull)} % / ${need} %)`+(G.rp.amt>0?' · Reparatur läuft':'');
+  if(G.planet%SYSP===0&&roomL('hy')<=sysIdx(G.planet))return `Baue den Hyperantrieb Stufe ${sysIdx(G.planet)+1} im Schiffsdeck`;
+  return `Wage den Wurmloch-Sprung nach ${planetName(G.planet+1)}`;
+}
 function crMul(){return (1+0.15*pk('loot'))*(1+cardBon(2))*(1+0.05*TRAIN_L('int'))*(MOD().cr||1)*(1+0.04*nFight())*(1+plantB(2));}
 function TRAIN_L(k){return G.train[k].lv-1;}
-function trCost(o){return Math.ceil(10*Math.pow(1.38,o.lv-1)*planetMul());}
-function trSum(o,n){const c0=10*Math.pow(1.38,o.lv-1)*planetMul();return Math.ceil(c0*(Math.pow(1.38,n)-1)/0.38);}
-function trMaxN(o){const c0=10*Math.pow(1.38,o.lv-1)*planetMul();let n=Math.max(0,Math.floor(Math.log(1+G.cr*0.38/c0)/Math.log(1.38)));while(n>0&&trSum(o,n)>G.cr)n--;return n;}
+function trCost(o){return Math.ceil(10*Math.pow(1.38,o.lv-1)*costMul());}
+function trSum(o,n){const c0=10*Math.pow(1.38,o.lv-1)*costMul();return Math.ceil(c0*(Math.pow(1.38,n)-1)/0.38);}
+function trMaxN(o){const c0=10*Math.pow(1.38,o.lv-1)*costMul();let n=Math.max(0,Math.floor(Math.log(1+G.cr*0.38/c0)/Math.log(1.38)));while(n>0&&trSum(o,n)>G.cr)n--;return n;}
 function mineSpeed(){return (1+0.1*pk('mine')+0.1*labL('m2'))*(MOD().sp||1)*(1+0.08*roomL('rc'));}
 function milestone(L){let y=1,s=1;for(const [l,t] of MS)if(L>=l){if(t==='y')y*=2;else s*=2;}return {y,s};}
 function xpNeed(L){return Math.floor(4*Math.pow(1.15,L-1));}
 function resYield(r){const m=G.mine[r.k],ms=milestone(m.lv);return r.y*(1+0.08*(m.lv-1))*ms.y*(1+0.25*(m.up||0))*(1+0.15*labL('m1'))*(1+plantB(0))*((MOD().y||{})[r.k]||1)*((r.k==='titan'||r.k==='frag')?1+0.2*labL('m4'):1);}
-function upCost(i){const m=G.mine[RES[i].k];return Math.ceil(30*Math.pow(3.2,i)*Math.pow(1.6,m.up||0)*planetMul());}
+function upCost(i){const m=G.mine[RES[i].k];return Math.ceil(30*Math.pow(3.2,i)*Math.pow(1.6,m.up||0)*costMul());}
 function resTime(r){return r.t/(milestone(G.mine[r.k].lv).s*mineSpeed());}
 function pStats(){
   const fd=G.drones.reduce((a,d)=>a+(d.t==='fight'?0.08*droneRate(d):0),0);
@@ -571,14 +590,15 @@ const qDone=[];
 function tickEco(dt){
   for(const r of RES){
     const m=G.mine[r.k];if(!canTool(r))continue;
-    const t=resTime(r);m.p+=dt;
+    const t=resTime(r);m.p+=dt*hf();
     if(m.p>=t){const n=Math.floor(m.p/t),y=resYield(r)*n*(G.buff>0?2:1);m.p-=n*t;G.st.mined+=n;G.res[r.k]+=y;gainXp(m,(r.t/2)*n,xpNeed,cardEl['m'+r.k],r.n);if(!quiet&&cur==='mine')mineFloat(r.k,y);}
   }
   for(const t of TRAIN){
     const o=G.train[t.k];o.p+=dt;
     if(o.p>=1.5){const n=Math.floor(o.p/1.5);o.p-=n*1.5;gainXp(o,n*(1+0.1*pk('learn')),xpNeed,cardEl['t'+t.k],t.n);}
   }
-  for(const d of G.drones){if(d.t==='fight')continue;const r=RK[d.t];if(!r||!canTool(r))continue;G.res[d.t]+=resYield(r)/resTime(r)*0.2*droneRate(d)*dt;}
+  for(const d of G.drones){if(d.t==='fight')continue;const r=RK[d.t];if(!r||!canTool(r))continue;G.res[d.t]+=resYield(r)/resTime(r)*0.2*droneRate(d)*dt*hf();}
+  if(G.rp.amt>0){G.rp.t-=dt;if(G.rp.t<=0){const a=G.rp.amt;G.hull=Math.min(100,G.hull+a);G.rp={amt:0,t:0,tot:0};if(!quiet){toast(`<b>Rumpf repariert</b><br>+${a} % (jetzt ${Math.floor(G.hull)} %)`,'var(--mint)');sfx('craft');}}}
   {const nb=2+roomL('gh');while(G.beds.length<nb)G.beds.push({k:null,t:0});const gs=1+0.15*roomL('gh');G.beds.forEach(b=>{if(b.k!==null&&b.t>0)b.t=Math.max(0,b.t-dt*gs);});}
   if(G.buff>0)G.buff=Math.max(0,G.buff-dt);
   for(const k in BASEP){const v=G.stk[k]||0;G.stk[k]=v*(1-Math.min(1,dt*0.02));}
@@ -974,29 +994,32 @@ const mstars=Array.from({length:70},()=>({x:Math.random()*160,y:Math.random()*72
 let sy=null,sg=null;
 function drawSys(now){
   if(!sg)return;const t=now/1000,x=sg;x.setTransform(1,0,0,1,0,0);
-  const bg=x.createRadialGradient(60,130,10,400,130,480);bg.addColorStop(0,'#1d2c3c');bg.addColorStop(1,'#050e15');x.fillStyle=bg;x.fillRect(0,0,800,260);
+  const bg=x.createRadialGradient(0,130,10,400,130,520);bg.addColorStop(0,'#1d2c3c');bg.addColorStop(1,'#050e15');x.fillStyle=bg;x.fillRect(0,0,800,260);
   for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.2+.4*Math.abs(Math.sin(t+i))})`;x.fillRect((i*97)%800,(i*53)%260,1.3,1.3);}
-  const sun=[48,130],sy_=sysIdx(G.planet),j0=(G.planet-1)%SYSP;
-  const gl=x.createRadialGradient(sun[0],sun[1],4,sun[0],sun[1],90);gl.addColorStop(0,'rgba(255,220,120,.9)');gl.addColorStop(1,'rgba(255,160,40,0)');x.fillStyle=gl;x.fillRect(0,40,180,180);
-  x.fillStyle='#ffd978';x.beginPath();x.arc(sun[0],sun[1],22,0,6.283);x.fill();
-  const pos=j=>[150+j*100,130+Math.sin(j*1.35+1)*62];
-  for(let j=0;j<SYSP;j++){const [px,py]=pos(j),r=Math.hypot(px-sun[0],py-sun[1]);x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;x.beginPath();x.arc(sun[0],sun[1],r,0,6.283);x.stroke();}
-  const nxt=j0<SYSP-1?pos(j0+1):[790,130],cu=pos(j0);
+  const SC=[-60,130],OR=[115,185,265,360,470,600,730],OY=[100,160,95,170,100,150,125],PR=[8,10,12,9,20,16,11];
+  const pos=j=>[SC[0]+Math.sqrt(OR[j]*OR[j]-(OY[j]-130)*(OY[j]-130)),OY[j]];
+  const sy_=sysIdx(G.planet),j0=(G.planet-1)%SYSP;
+  const gl=x.createRadialGradient(SC[0],SC[1],60,SC[0],SC[1],190);gl.addColorStop(0,'rgba(255,200,90,.85)');gl.addColorStop(.35,'rgba(255,160,40,.25)');gl.addColorStop(1,'rgba(255,160,40,0)');x.fillStyle=gl;x.fillRect(0,0,260,260);
+  const sg2=x.createRadialGradient(SC[0]+25,SC[1]-10,5,SC[0],SC[1],72);sg2.addColorStop(0,'#fff3c4');sg2.addColorStop(.6,'#ffd978');sg2.addColorStop(1,'#ff9a2e');
+  x.fillStyle=sg2;x.beginPath();x.arc(SC[0],SC[1],70,0,6.283);x.fill();
+  for(let j=0;j<SYSP;j++){x.strokeStyle='rgba(255,255,255,.09)';x.lineWidth=1;x.beginPath();x.arc(SC[0],SC[1],OR[j],-1.25,1.25);x.stroke();}
+  const nxt=j0<SYSP-1?pos(j0+1):[785,60],cu=pos(j0);
   x.setLineDash([6,6]);x.lineDashOffset=-t*12;x.strokeStyle='rgba(255,191,63,.9)';x.lineWidth=2;x.beginPath();x.moveTo(cu[0],cu[1]);x.lineTo(nxt[0],nxt[1]);x.stroke();x.setLineDash([]);
   x.textAlign='center';
   for(let j=0;j<SYSP;j++){
-    const pn=sy_*SYSP+j+1,th=themeFor(pn),[px,py]=pos(j),rad=11+(j%3)*3,vis=pn<G.planet,cur=pn===G.planet,nx=pn===G.planet+1;
-    x.globalAlpha=vis||cur||nx?1:.4;
+    const pn=sy_*SYSP+j+1,th=themeFor(pn),[px,py]=pos(j),rad=PR[j],vis=pn<G.planet,cur=pn===G.planet,nx=pn===G.planet+1,lx=Math.max(55,Math.min(745,px)),up=j%2===0&&j>0?-1:1;
+    x.globalAlpha=vis||cur||nx?1:.45;
     const pg=x.createRadialGradient(px-rad*.4,py-rad*.4,1,px,py,rad);pg.addColorStop(0,'#ffffff');pg.addColorStop(.25,th.col);pg.addColorStop(1,'#10161c');
     x.fillStyle=pg;x.beginPath();x.arc(px,py,rad,0,6.283);x.fill();
-    if(j%3===1){x.strokeStyle='rgba(255,230,180,.7)';x.lineWidth=2;x.beginPath();x.ellipse(px,py,rad+7,rad*.35,-.3,0,6.283);x.stroke();}
+    if(j===5){x.strokeStyle='rgba(255,230,180,.7)';x.lineWidth=2;x.beginPath();x.ellipse(px,py,rad+9,rad*.35,-.3,0,6.283);x.stroke();}
     if(nx){const q=(t*.8)%1;x.strokeStyle=`rgba(255,191,63,${1-q})`;x.lineWidth=2;x.beginPath();x.arc(px,py,rad+4+q*12,0,6.283);x.stroke();}
-    if(cur){x.strokeStyle='#4fe3b0';x.lineWidth=2.5;x.beginPath();x.arc(px,py,rad+5,0,6.283);x.stroke();const by=py-rad-16+Math.sin(t*3)*2;x.fillStyle='#4fe3b0';x.beginPath();x.moveTo(px,by+8);x.lineTo(px-6,by-2);x.lineTo(px+6,by-2);x.closePath();x.fill();}
-    x.fillStyle=vis?'#9fb5ba':nx?'#ffbf3f':cur?'#4fe3b0':'#eaf6f2';x.font='700 15px Fredoka,Nunito,sans-serif';x.fillText((vis?'✓ ':'')+(pn<=G.planet+1||vis?planetName(pn):'???'),px,py+rad+19);
-    x.font='600 12px Nunito,sans-serif';x.fillStyle='#8fb5ba';if(pn<=G.planet+1)x.fillText(th.td,px,py+rad+33);
+    if(cur){x.strokeStyle='#4fe3b0';x.lineWidth=2.5;x.beginPath();x.arc(px,py,rad+5,0,6.283);x.stroke();const by=py-rad-18+Math.sin(t*3)*2;x.fillStyle='#4fe3b0';x.beginPath();x.moveTo(px,by+8);x.lineTo(px-6,by-2);x.lineTo(px+6,by-2);x.closePath();x.fill();}
+    const ly=up>0?py+rad+(j===5?24:18):py-rad-(cur?32:12);
+    x.fillStyle=vis?'#9fb5ba':nx?'#ffbf3f':cur?'#4fe3b0':'#eaf6f2';x.font='700 14px Fredoka,Nunito,sans-serif';x.fillText((vis?'✓ ':'')+(pn<=G.planet+1||vis?planetName(pn):'???'),lx,ly,110);
+    x.font='600 11px Nunito,sans-serif';x.fillStyle='#8fb5ba';if(pn<=G.planet+1)x.fillText(th.td,lx,up>0?ly+13:ly-14,110);
     x.globalAlpha=1;
   }
-  if(j0===SYSP-1){x.fillStyle='#ffbf3f';x.font='700 14px Fredoka,Nunito,sans-serif';x.fillText('Nächstes Sonnensystem →',730,112);}
+  if(j0===SYSP-1){x.textAlign='right';x.fillStyle='#ffbf3f';x.font='700 14px Fredoka,Nunito,sans-serif';x.fillText('Nächstes Sonnensystem →',792,48);x.textAlign='center';}
   x.textAlign='left';x.fillStyle='#eaf6f2';x.font='700 15px Fredoka,Nunito,sans-serif';x.fillText(sysName(G.planet)+' · Galaxie '+galName(G.planet),12,22);
   for(let i=0;i<GALS;i++){const on=i===sy_%GALS;x.fillStyle=on?'#ffbf3f':'rgba(255,255,255,.25)';x.beginPath();x.arc(640+i*22,18,on?6:4,0,6.283);x.fill();}
   x.fillStyle='#8fb5ba';x.font='600 11px Nunito,sans-serif';x.fillText('Systeme der Galaxie',500,22);
@@ -1020,8 +1043,9 @@ function drawMap(now){
 (function(){
   const w=$('#s-ship');
   w.innerHTML=`<h2>Raumschiff</h2><div class="map"><div class="card"><div data-r="mc"></div><div class="bar s" style="height:1.4rem"><i data-r="mb"></i><em data-r="mt"></em></div><p class="sub" data-r="mx" style="margin-top:.3rem"></p><button class="btn m full" data-r="ms"></button></div>
-  <div class="card"><h2 style="font-size:.95rem">Erinnerungen</h2><div class="sub" style="margin-bottom:.4rem">Erinnerungen bekommst du nur beim Wurmloch-Sprung. Gib sie hier für dauerhafte Boni aus, sie bleiben für immer.</div><div data-r="pk"></div></div></div>
+  <div class="card"><h2 style="font-size:.95rem">Erinnerungen</h2><div class="sub" style="margin-bottom:.4rem">Erinnerungen bekommst du bei jedem Wurmloch-Sprung, die meisten beim Systemsprung. Gib sie hier für dauerhafte Boni aus, sie bleiben für immer.</div><div data-r="pk"></div></div></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Sonnensystem</h2><canvas id="ssys" width="800" height="260"></canvas><p class="sub" data-r="sn" style="margin-top:.3rem"></p></div>
+  <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Rumpf</h2><div class="bar s" style="height:1.4rem"><i data-r="hb"></i><em data-r="ht"></em></div><p class="sub" data-r="hx" style="margin-top:.3rem"></p><div style="display:flex;gap:.5rem;margin-top:.4rem"><button class="btn" style="flex:1" data-r="h1"></button><button class="btn m" style="flex:1" data-r="h2"></button></div></div>
   <div class="grid" data-r="gr" style="margin-top:.7rem"></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Logbuch</h2><div class="lgb" data-r="lg"></div></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Wurmloch-Sprung</h2><p class="sub" data-r="jt"></p><button class="btn full" data-r="jump">Sprung</button></div>`;
@@ -1032,13 +1056,34 @@ function drawMap(now){
     const cost=()=>Math.ceil(p.base*Math.pow(1.35,pk(p.k)));
     q.b.onclick=()=>{if(G.ap>=cost()&&!(p.max&&pk(p.k)>=p.max)){G.ap-=cost();G.perks[p.k]=pk(p.k)+1;}};
     return ()=>{setT(q.l,'Lv '+pk(p.k));setT(q.b,p.max&&pk(p.k)>=p.max?'Max':cost()+' AP');setD(q.b,G.ap<cost()||(p.max&&pk(p.k)>=p.max));};});
-  const apGain=()=>3+Math.floor((G.fight.runk||0)/100)+Math.floor(mapPct()/10)+G.fight.cleared.filter(Boolean).length*2;
+  const apGain=()=>8+Math.floor((G.fight.runk||0)/100)+Math.floor(mapPct()/10)+G.planet;
+  const costTxt=c=>Object.keys(c).map(k=>fmt(c[k])+' '+(k==='cr'?'Cr':RK[k].n)).join(', ');
+  r.h1.onclick=()=>{repStart(Math.min(25,100-G.hull))&&sfx('craft');};
+  r.h2.onclick=()=>{repStart(100-G.hull)&&sfx('craft');};
+  const shipOk=()=>CRAFT.filter(c=>c.cat==='ship').every(c=>G.ship[c.k]);
+  function softJump(){
+    const dmg=jumpDmg(G.planet),ap=2+Math.floor(mapPct()/20);G.hull=Math.max(1,G.hull-dmg);G.ap+=ap;
+    const f=G.fight;f.zone=0;f.kills=0;f.kz=[];f.cleared=[];f.kind=null;f.aff=[];f.wbq=false;f.gap=0;f.hp=0;f.max=0;f.lose=0;f.wt=0;
+    G.wbAt={};G.wbK={};G.planet++;G.pmod=modFor(G.planet);G.st.jumps++;
+    themeKey='';applyTheme();spawn(true);
+    {const md=MOD();if(md.n){logb(`Planeten-Regel ${md.n}: ${md.d}`,true);setTimeout(()=>toast(`<b>${md.n}</b><br>${md.d}`,'var(--r3)'),1500);}}
+    logb(`Neuer Planet: ${planetName(G.planet)}. Der Sprung hat den Rumpf ${dmg} % gekostet. Alles andere kam mit.`,true);
+    toast(`Neuer Planet: <b>${planetName(G.planet)}</b>`,'var(--gold)');banner('NEUER PLANET');sfx('boss');save();show('fight');
+  }
   r.jump.onclick=()=>{
-    if(!CRAFT.filter(c=>c.cat==='ship').every(c=>G.ship[c.k]))return;
-    if(G.planet%SYSP===0&&roomL('hy')<=sysIdx(G.planet)){const gx=(sysIdx(G.planet)+1)%GALS===0;modal(`<h2>${gx?'Galaxiensprung':'Systemsprung'} nicht möglich</h2><p>Das war der letzte Planet im ${sysName(G.planet)}. Um ${gx?'die Galaxie <b>'+galName(G.planet)+'</b>':'das Sonnensystem'} zu verlassen, brauchst du im Schiffsdeck den <b>Hyperantrieb</b> auf Stufe ${sysIdx(G.planet)+1}.</p>`,[{t:'Verstanden',m:1}]);return;}
-    const a=apGain();
-    modal(`<h2>Wurmloch-Sprung?</h2><p>Du springst zu <b>${planetName(G.planet+1)}</b> (${themeFor(G.planet+1).td}${modFor(G.planet+1)?', Regel: '+MODS.find(x=>x.k===modFor(G.planet+1)).n:''}) und erhältst <b>${a} Erinnerungen</b>. Credits, Rohstoffe, Werkzeuge, Fahrzeuge und Training werden zurückgesetzt. Scans, Erinnerungen, Forschung, Schiffsräume, Pflanzen und ein Teil der Sternkarte bleiben.</p>`,
-     [{t:'Abbrechen'},{t:'Springen',m:1,fn:()=>{const keep={ap:G.ap+a,perks:G.perks,cards:G.cards,map:Math.floor(G.map*(0.5+0.06*roomL('ob'))),planet:G.planet+1,tot:G.tot,rep:G.rep,logb:G.logb,seen:G.seen,intro:true,lab:G.lab,st:G.st,daily:G.daily,streak:G.streak,core:G.core,pmod:modFor(G.planet+1),deckOn:G.deckOn,room:G.room,seeds:G.seeds,plants:G.plants,beds:G.beds,oc:G.oc};G.st.jumps++;const f=fresh();Object.assign(f,keep);f.fight.total=G.fight.total;f.fight.best=G.fight.best;G=f;themeKey='';applyTheme();{const md=MOD();if(md.n){logb(`Planeten-Regel ${md.n}: ${md.d}`,true);setTimeout(()=>toast(`<b>${md.n}</b><br>${md.d}`,'var(--r3)'),1500);}}logb(`Neuer Planet: ${planetName(G.planet)}. Die Gegner hier sind stärker. Die Karte hilft mir noch.`,true);toast(`Neuer Planet: <b>${planetName(G.planet)}</b>`,'var(--gold)');banner('NEUER PLANET');save();show('fight');}}]);
+    if(!shipOk())return;
+    const edge=G.planet%SYSP===0;
+    if(edge&&roomL('hy')<=sysIdx(G.planet)){const gx=(sysIdx(G.planet)+1)%GALS===0;modal(`<h2>${gx?'Galaxiensprung':'Systemsprung'} nicht möglich</h2><p>Das war der letzte Planet im ${sysName(G.planet)}. Um ${gx?'die Galaxie <b>'+galName(G.planet)+'</b>':'das Sonnensystem'} zu verlassen, brauchst du im Schiffsdeck den <b>Hyperantrieb</b> auf Stufe ${sysIdx(G.planet)+1}.</p>`,[{t:'Verstanden',m:1}]);return;}
+    if(!G.fight.cleared[6]||G.hull<jumpDmg(G.planet)+5)return;
+    const nm=planetName(G.planet+1),info=`${themeFor(G.planet+1).td}${modFor(G.planet+1)?', Regel: '+MODS.find(x=>x.k===modFor(G.planet+1)).n:''}`;
+    if(!edge){
+      const dmg=jumpDmg(G.planet);
+      modal(`<h2>Wurmloch-Sprung?</h2><p>Du springst zu <b>${nm}</b> (${info}). <b>Alles bleibt:</b> Credits, Rohstoffe, Werkzeuge, Fahrzeuge, Training, Ausrüstung, Drohnen und Forschung. Nur die Zonen des neuen Planeten musst du neu sichern, und die Gegner dort sind deutlich stärker.</p><p>Der Sprung beschädigt den Rumpf um <b>${dmg} %</b> (${Math.floor(G.hull)} % → ${Math.floor(G.hull-dmg)} %). Vor dem nächsten Sprung musst du ihn reparieren. Du erhältst ${2+Math.floor(mapPct()/20)} Erinnerungen.</p>`,
+       [{t:'Abbrechen'},{t:'Springen',m:1,fn:softJump}]);return;
+    }
+    const a=apGain(),gx=(sysIdx(G.planet)+1)%GALS===0;
+    modal(`<h2>${gx?'Galaxiensprung':'Systemsprung'}?</h2><p>Du verlässt das ${sysName(G.planet)} und springst zu <b>${nm}</b> (${info}) und erhältst <b>${a} Erinnerungen</b>. In der neuen Gegend fängst du neu an: Credits, Rohstoffe, Werkzeuge, Fahrzeuge, Training, Ausrüstung und das Schiff werden zurückgesetzt. Scans, Erinnerungen, Forschung, Schiffsräume, Pflanzen und ein Teil der Sternkarte bleiben.</p>`,
+     [{t:'Abbrechen'},{t:'Springen',m:1,fn:()=>{const keep={ap:G.ap+a,perks:G.perks,cards:G.cards,map:Math.floor(G.map*(0.5+0.06*roomL('ob'))),planet:G.planet+1,tot:G.tot,rep:G.rep,logb:G.logb,seen:G.seen,intro:true,lab:G.lab,st:G.st,daily:G.daily,streak:G.streak,core:G.core,pmod:modFor(G.planet+1),deckOn:G.deckOn,room:G.room,seeds:G.seeds,plants:G.plants,beds:G.beds,oc:G.oc};G.st.jumps++;const f=fresh();Object.assign(f,keep);f.fight.total=G.fight.total;f.fight.best=G.fight.best;G=f;themeKey='';applyTheme();{const md=MOD();if(md.n){logb(`Planeten-Regel ${md.n}: ${md.d}`,true);setTimeout(()=>toast(`<b>${md.n}</b><br>${md.d}`,'var(--r3)'),1500);}}logb(`Neues Sonnensystem: ${sysName(G.planet)}. Ich fange wieder von vorn an, aber Karte und Wissen kamen mit.`,true);toast(`Neues Sonnensystem: <b>${sysName(G.planet)}</b>`,'var(--gold)');banner('NEUES SYSTEM');save();show('fight');}}]);
   };
   upd.ship.push(()=>{
     ships.forEach(o=>craftUpd(o));
@@ -1053,7 +1098,14 @@ function drawMap(now){
       setT(r.sn,`Du bist auf ${planetName(p)} (${themeFor(p).td}), ${sysName(p)}, Galaxie ${galName(p)}. Nächstes Ziel: ${planetName(p+1)} (${nt.td})${md?', Regel: '+MODS.find(x=>x.k===md).n:''}. Erste Zonen dort: ${nz}.${edge?(roomL('hy')>sysIdx(p)?` Dein Hyperantrieb reicht für ${gx?'den Galaxiensprung':'den Systemsprung'}.`:` Für ${gx?'den Galaxiensprung':'den Systemsprung'} brauchst du den Hyperantrieb Stufe ${sysIdx(p)+1} im Schiffsdeck.`):''}`);}
     pks.forEach(f=>f());
     const all=CRAFT.filter(c=>c.cat==='ship').every(c=>G.ship[c.k]);
-    setT(r.jt,all?`Das Schiff ist fertig. Der Sprung bringt dir ${apGain()} Erinnerungen.`:'Baue alle fünf Module, dann kannst du springen.');setD(r.jump,!all);
+    {const dmg=jumpDmg(G.planet),need=dmg+5,zc=!!G.fight.cleared[6],edge=G.planet%SYSP===0,nc=G.fight.cleared.filter(Boolean).length;
+      setT(r.jt,!all?'Baue alle fünf Module, dann kannst du springen.':!zc?`Sichere zuerst alle Zonen von ${planetName(G.planet)} (${nc}/7), dann kannst du springen.`:G.hull<need?`Der Rumpf ist zu beschädigt. Der Sprung kostet ${dmg} % Rumpf, du brauchst mindestens ${need} %. Repariere ihn oben.`:edge?`Systemsprung bereit. Er bringt dir ${apGain()} Erinnerungen, setzt aber deinen Fortschritt zurück.`:`Sprung bereit. Er kostet ${dmg} % Rumpf, dein Fortschritt bleibt erhalten.`);
+      setD(r.jump,!(all&&zc&&G.hull>=need));
+      const h=Math.floor(G.hull),mi=Math.floor(100-G.hull),a1=Math.min(25,mi),busy=G.rp.amt>0;
+      setW(r.hb,G.hull/100);setT(r.ht,`Rumpf ${h} %${busy?' · +'+G.rp.amt+' % in '+Math.ceil(G.rp.t)+' s':''}`);
+      setT(r.hx,busy?`Die Reparatur läuft. Je mehr Drohnen und Technik-Forschung, desto schneller.`:h>=100?'Der Rumpf ist unversehrt.':`Jeder Wurmloch-Sprung beschädigt den Rumpf (hier ${dmg} %). Unter 50 % arbeiten Bergbau und Drohnen langsamer.`);
+      setT(r.h1,mi<1?'Repariert':`+${a1} % · ${costTxt(repCost(a1))}`);setD(r.h1,mi<1||busy||!costOk({cost:repCost(a1)}));
+      setT(r.h2,mi<1?'Repariert':`Voll (+${mi} %) · ${costTxt(repCost(mi))}`);setD(r.h2,mi<1||busy||!costOk({cost:repCost(mi)}));}
   });
 })();
 
@@ -1143,8 +1195,8 @@ function claim(i){
   const w=$('#s-drone');
   w.innerHTML='<h2>Hangar</h2><p class="sub" style="margin-bottom:.6rem">Drohnen bauen Rohstoffe ab (20 % eines Abbauzyklus pro Sekunde) oder locken im Kampf Gegner an: +8 % Schaden, +4 % Credits und kürzere Pausen. Ab Stufe 4 brauchen Upgrades Elitekerne.</p><div class="grid" id="dg"></div><div class="card" style="margin-top:.6rem"><div class="costs" data-r="bc"></div><button class="btn m full" data-r="buy"></button></div>';
   const r=refs(w),gr=$('#dg',w);let built=-1,bG=null,cards=[],bn=-1;
-  const bcost=n=>Object.assign({cr:Math.ceil(300*Math.pow(3.4,n)*planetMul())},DRC[n]);
-  const ucost=d=>{const o={cr:Math.ceil(100*Math.pow(1.9,d.lv)*planetMul())};if(d.lv>=4)o.core=d.lv-3;return o;};
+  const bcost=n=>Object.assign({cr:Math.ceil(300*Math.pow(3.4,n)*costMul())},DRC[n]);
+  const ucost=d=>{const o={cr:Math.ceil(100*Math.pow(1.9,d.lv)*costMul())};if(d.lv>=4)o.core=d.lv-3;return o;};
   r.buy.onclick=()=>{const n=G.drones.length;if(n>=maxDrones())return;const c=bcost(n);if(!costOk({cost:c}))return;pay({cost:c});G.drones.push({lv:1,t:'scrap'});sfx('craft');};
   function build(){
     gr.innerHTML='';cards=[];
@@ -1223,7 +1275,7 @@ function claim(i){
 const RPOS={gh:[70,64,150,96],rc:[225,64,150,96],mb:[380,64,150,96],wf:[535,64,150,96],ob:[70,170,150,96],bz:[225,170,150,96],dw:[380,170,150,96],hy:[535,170,150,96]};
 let selRoom='gh';
 const rmax=r=>r.max||5;
-function rcost(r){const L=roomL(r.k),o={cr:Math.ceil(3000*Math.pow(4,L)*(r.k==='hy'?3:1)*planetMul())};o[r.res]=Math.ceil(200*Math.pow(2.4,L)*(r.res==='frag'?.1:r.res==='titan'?.4:1)*(r.k==='hy'?2:1));if(r.k==='hy'){o.titan=Math.ceil(500*Math.pow(2.5,L));o.core=L+2;}else if(L>=2)o.core=L-1;return o;}
+function rcost(r){const L=roomL(r.k),o={cr:Math.ceil(3000*Math.pow(4,L)*(r.k==='hy'?3:1)*costMul())};o[r.res]=Math.ceil(200*Math.pow(2.4,L)*(r.res==='frag'?.1:r.res==='titan'?.4:1)*(r.k==='hy'?2:1));if(r.k==='hy'){o.titan=Math.ceil(500*Math.pow(2.5,L));o.core=L+2;}else if(L>=2)o.core=L-1;return o;}
 let dk=null,dg=null;
 function drawDeck(now){
   if(!dg)return;const t=now/1000,x=dg;x.setTransform(1,0,0,1,0,0);
@@ -1327,7 +1379,7 @@ function checkMis(){
 const goalEl=$('#goal');goalEl.innerHTML='<b>Ziel</b><span data-r="t"></span><em data-r="e"></em>';const gr_=refs(goalEl);
 function goalUpd(){
   const m=MIS[Math.min(G.mis,MIS.length-1)],pr=m.p?m.p():null;
-  setT(gr_.t,m.t+(pr?` (${fmt(Math.min(pr[0],pr[1]))}/${pr[1]})`:'')+(m.rw?' · Belohnung: '+mrw(m):''));
+  if(G.mis>=MIS.length-1)setT(gr_.t,finishGoal());else setT(gr_.t,m.t+(pr?` (${fmt(Math.min(pr[0],pr[1]))}/${pr[1]})`:'')+(m.rw?' · Belohnung: '+mrw(m):''));
   setT(gr_.e,G.buff>0?`Doppelertrag ${Math.ceil(G.buff)} s`:'');
 }
 /* Anomalie */
@@ -1344,7 +1396,7 @@ function refresh(){
   dailyCheck();
   if(!G.deckOn&&CRAFT.filter(c=>c.cat==='ship').every(c=>G.ship[c.k])){G.deckOn=true;toast('<b>Schiffsdeck freigeschaltet!</b><br>Dein Schiff hat jetzt Räume zum Ausbauen.','var(--gold)');banner('SCHIFFSDECK');sfx('ok');logb('Das Schiff steht. Innen ist noch viel Platz, daraus lässt sich etwas machen.',true);}
   railB.deck.style.display=G.deckOn?'':'none';
-  {const md=MOD();setT(planet,'Planet '+planetName(G.planet)+(md.n?' · '+md.n:''));if(planet.title!==(md.d||''))planet.title=md.d||'';}
+  {const md=MOD();setT(planet,'Planet '+planetName(G.planet)+(md.n?' · '+md.n:'')+(G.hull<100?' · Rumpf '+Math.floor(G.hull)+' %':''));if(planet.title!==(md.d||''))planet.title=md.d||'';}
   setT(topRefs.core,fmt(G.core));topRefs.cored.style.display=G.core>0?'':'none';
   railB.quest.querySelector('i').classList.toggle('on',dailyClaimable());
   setT(topRefs.cr,fmt(G.cr));setT(topRefs.data,fmt(G.data));setT(topRefs.ap,fmt(G.ap));
