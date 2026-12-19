@@ -70,9 +70,21 @@ main{overflow-y:auto;overscroll-behavior:contain;padding:.6rem .7rem 1rem;positi
 .tabs button{font-family:var(--pix);font-weight:700;font-size:.8rem;color:var(--muted);background:var(--card);border:.15rem solid var(--edge);border-radius:.6rem;padding:.3rem .7rem;box-shadow:0 .2rem 0 #0a1518;cursor:pointer}
 .tabs button.on{background:var(--gold);color:var(--ink);border-color:#ffe08a}
 h2{font-family:var(--pix);font-weight:700;font-size:1.05rem;margin:.2rem 0 .5rem}
-.fight{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.7rem}
+.fight{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:.5rem;height:100%}
+.fight>div:first-child{display:flex;flex-direction:column;min-height:0;gap:.3rem}
+.fight .view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#06121a}
+.fight .zones{margin:0;flex:none}
+.fight>.card{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.2rem;padding:.4rem .5rem}
+.fight>.card h2{margin:0;font-size:.95rem}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}
+.sgrid .stat{font-size:.72rem;padding:.12rem 0}
+.fight .log{min-height:0;max-height:2.7rem;overflow:hidden;margin-top:.1rem;font-size:.66rem}
+.fbtn{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin-top:auto}
+.fbtn .btn{font-size:.7rem;padding:.25rem .3rem;min-height:2rem;white-space:normal;line-height:1.1}
+main.fit{overflow:hidden;padding:.4rem .5rem}
+main.fit>.scr.on{height:100%}
 .view{position:relative;border:.2rem solid var(--ink);border-radius:.7rem;overflow:hidden;box-shadow:0 .25rem 0 var(--ink)}
-#sc{display:block;width:100%;height:auto;aspect-ratio:2/1}
+#sc{display:block;width:100%;height:100%;object-fit:contain}
 .hp{position:absolute;top:.4rem;width:40%;height:1rem;background:#071114cc;border:.12rem solid var(--ink);border-radius:.4rem;overflow:hidden}
 .hp i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--mint)}
 .hp.foe{right:.4rem}.hp.foe i{background:var(--coral)}.hp.me{left:.4rem}
@@ -107,7 +119,7 @@ h2{font-family:var(--pix);font-weight:700;font-size:1.05rem;margin:.2rem 0 .5rem
 #rot canvas{width:5rem;height:5rem;animation:rot 2s ease-in-out infinite}
 @keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
-@media (max-width:700px){.fight,.map{grid-template-columns:1fr}}
+@media (max-width:700px){.map{grid-template-columns:1fr}}
 @media (pointer:coarse){.btn{min-height:2.6rem}.tabs button,.zones button{padding:.45rem .7rem}#rail button{padding:.25rem 0 .2rem}}
 #goal{display:flex;align-items:center;gap:.6rem;padding:0 .6rem;background:#0a181c;border-bottom:.12rem solid var(--edge);font-family:var(--pix);font-size:.75rem;white-space:nowrap;overflow:hidden}
 #goal b{color:var(--gold)}#goal span{color:var(--muted);overflow:hidden;text-overflow:ellipsis}#goal em{margin-left:auto;font-style:normal;color:var(--mint)}
@@ -151,6 +163,22 @@ select{font-family:var(--pix);font-size:.78rem;color:var(--text);background:var(
 .rcard .bk{background:var(--card2);transform:rotateY(180deg);border-color:var(--gold);font-size:.8rem;box-shadow:0 0 1.2rem #ffbf3f88}
 .rcard .bk b{font-family:var(--pix);font-size:.95rem;color:var(--gold)}
 .rcard .bk canvas{width:3rem;height:3rem}
+.ghv{display:flex;flex-direction:column;height:100%;gap:.35rem;position:relative}
+.ghh{display:flex;align-items:center;gap:.5rem;flex:none}.ghh b{font-family:var(--pix);font-size:.95rem;color:var(--gold)}.ghh .sub{margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghh .btn{min-height:1.9rem;padding:.2rem .6rem;font-size:.75rem}
+.ghg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.4rem}
+.gb{position:relative;border:.15rem solid var(--edge);border-radius:.6rem;overflow:hidden;background:#08141a;min-height:0}
+.gb.sel{border-color:var(--gold)}
+.gb>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gb .tp{position:absolute;left:.3rem;top:.15rem;font-family:var(--pix);font-size:.62rem;text-shadow:0 .1rem 0 #000,0 0 .3rem #000;pointer-events:none}
+.gb .gear{position:absolute;right:.2rem;top:.2rem;min-height:1.5rem;padding:.1rem .4rem;font-size:.6rem;box-shadow:0 .12rem 0 #a86f00}
+.gb .ov{position:absolute;left:0;right:0;bottom:0;padding:.25rem;display:flex;flex-direction:column;gap:.2rem;background:linear-gradient(transparent,#071114f0 45%)}
+.gb .ov .bar{height:.9rem}.gb .ov .btn{min-height:1.8rem;font-size:.7rem;padding:.15rem .3rem}
+.gb .emp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;text-align:center;padding:.3rem}
+.gb .emp p{margin:0;font-size:.65rem}.gb .emp .costs{justify-content:center;margin:0;font-size:.62rem}.gb .emp .btn{min-height:1.8rem;font-size:.7rem;padding:.15rem .5rem}
+.ghp{position:absolute;inset:2.4rem 0 0 0;display:none;align-items:flex-start;justify-content:center;background:#050a12cc;z-index:5;padding:.3rem;border-radius:.6rem}
+.ghp .card{display:flex;flex-direction:column;gap:.25rem}.ghp .lanes .btn{white-space:pre-line}
+#s-deck.gh{height:100%}
 .deckg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.7rem;align-items:start}
 @media (max-width:700px){.deckg{grid-template-columns:1fr}}
 .rtabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.5rem}
@@ -184,6 +212,7 @@ select{font-family:var(--pix);font-size:.78rem;color:var(--text);background:var(
     <section class="scr" id="s-deck"></section>
     <section class="scr" id="s-trade"></section>
     <section class="scr" id="s-scan"></section>
+    <section class="scr" id="s-echo"></section>
   </main>
 </div>
 <div id="toasts"></div>
@@ -194,7 +223,8 @@ select{font-family:var(--pix);font-size:.78rem;color:var(--text);background:var(
 (()=>{
 'use strict';
 const KEY='strandgut-v1';
-const VER='9';
+const VER='10';
+const TN=Object.assign({A:[3,5,7,9,11,13,15],D:[8,6,5,5,5,5,5],BH:9,CK:7,EH:.65,TG:1.18,R0:4000,GM:2.6,MC:6000,UG:1.18,UE:1.12},(location.hash==='#debug'&&window.__tune)||{});
 let resetNote=false;
 const $=(s,r=document)=>r.querySelector(s);
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
@@ -202,7 +232,8 @@ const SUF=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
 function fmt(n){
   if(!isFinite(n))return '∞'; if(n<0)return '-'+fmt(-n);
   if(n<1000)return n<10&&n%1?n.toFixed(1):String(Math.floor(n));
-  const i=Math.min(SUF.length-1,Math.floor(Math.log10(n)/3)),v=n/Math.pow(1000,i);
+  let i=Math.min(SUF.length-1,Math.floor(Math.log10(n)/3)),v=n/Math.pow(1000,i);
+  if(v>=999.5&&i<SUF.length-1){i++;v=n/Math.pow(1000,i);}
   return (v<10?v.toFixed(2):v<100?v.toFixed(1):v.toFixed(0))+SUF[i];
 }
 function fmtDur(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min`:`${s} s`;}
@@ -381,11 +412,13 @@ function titleIdx(){const t=totLvl();let i=0;TITLES.forEach((x,j)=>{if(t>=x[0])i
 const arcB=()=>0.005*Object.keys(G.arch).length+0.01*Object.keys(G.echo).length;
 const gB=()=>(1+0.02*titleIdx())*(1+arcB());
 function sxp(k,x){const o=G.train[k];if(!o)return;gainXp(o,x,xpNeed,cardEl['t'+k],TRK[k].n);}
-function msTxt(k){const L=G.train[k].lv,a=MSB[k];if(!a)return '';const nx=MSL.findIndex(l=>L<l),done=a.filter((b,i)=>L>=MSL[i]).map(b=>b.n).join(', ');return (done?'✓ '+done+' · ':'')+(nx<0?'Alle Meilensteine erreicht':`Lv ${MSL[nx]}: ${a[nx].n} (${a[nx].d})`);}
+function msTxt(k){const L=G.train[k].lv,a=MSB[k];if(!a)return '';const k20=TRAIN.some(t=>t.k===k)?` · Kraftsprung bei Lv ${(Math.floor(L/20)+1)*20}`:'';const nx=MSL.findIndex(l=>L<l),done=a.filter((b,i)=>L>=MSL[i]).map(b=>b.n).join(', ');return (done?'✓ '+done+' · ':'')+(nx<0?'Alle Meilensteine erreicht':`Lv ${MSL[nx]}: ${a[nx].n} (${a[nx].d})`)+k20;}
 let titleSeen=-1;
 function msCheck(){
   const nw=[];for(const k in MSB)MSB[k].forEach((b,i)=>{const id=k+i;if(G.train[k].lv>=MSL[i]&&!G.ms[id]){G.ms[id]=1;nw.push(TRK[k].n+': '+b.n);}});
   if(nw.length&&!quiet){if(nw.length<=2)nw.forEach(x=>toast('<b>Meilenstein</b><br>'+x,'var(--gold)'));else toast(`<b>${nw.length} Meilensteine</b> erreicht`,'var(--gold)');banner('MEILENSTEIN');sfx('ok');}
+  {const jp=[];for(const t of TRAIN){const n=m20(t.k),o=G.ms20[t.k]||0;if(n>o){G.ms20[t.k]=n;if(o>0||n>0)jp.push(t.n);}}
+   if(jp.length&&!quiet){toast(`<b>Kraftsprung!</b><br>${jp.join(', ')}: Wirkung ×1,3`,'var(--gold)');banner('KRAFTSPRUNG');sfx('ok');buzz(30);}}
   const ti=titleIdx();if(titleSeen>=0&&ti>titleSeen){logb(`Neuer Titel: ${TITLES[ti][1]}`,true);if(!quiet){toast(`<b>Neuer Titel:</b> ${TITLES[ti][1]}<br>+2 % auf Schaden, Leben, Credits und Daten`,'var(--gold)');banner(TITLES[ti][1].toUpperCase());}}titleSeen=ti;
 }
 /* Erkundungstrupp */
@@ -412,17 +445,17 @@ function siteFound(z,i){
   const zn=ZONES[z].n,ti=tg(G.planet),pm=planetMul();let txt='';
   if(i===0){const rs=RES[z],n=Math.ceil(resYield(rs)*30);G.res[rs.k]+=n;txt=`${fmt(n)} ${rs.n}`;}
   else if(i===1){const d=Math.ceil(12*(1+z)*Math.sqrt(pm));G.data+=d;txt=`${fmt(d)} Daten`;}
-  else if(i===2){const c=monFor(z,19).hp*2*crMul();addCr(c);txt=`${fmt(c)} Cr`;}
+  else if(i===2){const c=killCr(monFor(z,19,null),z,19)*40;addCr(c);txt=`${fmt(c)} Cr`;}
   else if(i===3){const id=ti*7+z;if(!G.arch[id]){G.arch[id]=1;txt=`${RELN[z]} (${themeFor(ti+1).pn}), Archiv +0,5 %`;}else{const d=Math.ceil(30*(1+z)*Math.sqrt(pm));G.data+=d;txt=`Relikt schon im Archiv, dafür ${fmt(d)} Daten`;}}
-  else{const c=1+(z>=4?1:0);G.core+=c;txt=`${c} Elitekern${c>1?'e':''}`;}
+  else{const c=z>=4?1:0;if(c){G.core+=c;txt='1 Elitekern';}else{const d=Math.ceil(40*(1+z)*Math.sqrt(pm));G.data+=d;txt=`${fmt(d)} Daten`;}}
   G.st.sites=(G.st.sites||0)+1;sxp('nav',20);
   if(!quiet){toast(`<b>Fundort: ${SITEN[i]}</b><br>${zn}: ${txt}`,'var(--sky)');sfx('scan');}
   logb(`Fundort ${SITEN[i]} in ${zn}.`,true);echoCheck();
 }
-function echoCheck(){const p=G.planet;if(G.echo[p])return;let n=0;for(let z=0;z<7;z++)n+=G.sites[ek(z)]||0;if(n<10)return;G.echo[p]=1;const e=ECHO[(p-1)%ECHO.length];logb(`Echo gefunden: ${e[0]}`,true);if(!quiet){toast(`<b>Echo von ${e[0]}</b><br>Ein früherer Gestrandeter hat hier etwas hinterlassen. Archiv +1 %`,'var(--r3)');banner('ECHO');sfx('scan');}}
+function echoCheck(){const p=G.planet;if(G.echo[p])return;let n=0;for(let z=0;z<7;z++)n+=G.sites[ek(z)]||0;if(n<10)return;G.echo[p]=1;const e=ECHO[(p-1)%ECHO.length];logb(`Funkspruch gefunden: ${e[0]}`,true);if(!quiet){toast(`<b>Funkspruch von ${e[0]}</b><br>Ein früherer Gestrandeter hat hier etwas hinterlassen. Archiv +1 %`,'var(--r3)');banner('FUNKSPRUCH');sfx('scan');}}
 /* Bauteile: Werkzeuge, Fahrzeuge, Ausrüstung, Schiff */
 const CRAFT=[];
-function add(cat,k,n,i,cost,time,eff,req,o){CRAFT.push({cat,k,n,i,cost,time,eff,req:req||null,map:(o&&o.map)||0});}
+function add(cat,k,n,i,cost,time,eff,req,o){CRAFT.push({cat,k,n,i,cost,time,eff,req:req||null,map:(o&&o.map)||0,pl:(o&&o.pl)||0});}
 add('tool','machete','Machete','machete',{scrap:25},6,'Schaltet Faserholz frei');
 add('tool','torch','Schneidbrenner','torch',{scrap:80,wood:40},12,'Schaltet Kristallsand frei','machete');
 add('tool','drill','Bohrkopf','drill',{scrap:200,wood:100,sand:50},20,'Schaltet Erz frei','torch');
@@ -435,6 +468,7 @@ add('veh','raupe','Magma-Raupe','raupe',{ore:120,sand:120,scrap:400},28,'Fahrzeu
 add('veh','reiter','Wellenreiter','reiter',{oil:100,ore:200,wood:300},40,'Fahrzeug für die Sturmküste','pump');
 add('veh','falke','Eisfalke','falke',{titan:60,oil:250,ore:400},60,'Fahrzeug für den Eisgipfel','lance');
 add('veh','sled','Echo-Schlitten','sled',{frag:60,titan:200,oil:400},80,'Fahrzeug für den Turm','probe');
+const GN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const GEAR=[
  {l:'laser',n:'Laser',i:'gun',d:'Schaden ×1,45',c:[{scrap:80,wood:40},{sand:150,ore:80},{ore:400,oil:250,titan:30},{titan:200,oil:600,frag:20},{titan:600,frag:80,oil:1500}]},
  {l:'plate',n:'Panzerplatte',i:'armor',d:'Leben ×1,45',c:[{scrap:120,wood:60},{sand:200,ore:100},{ore:500,oil:300,titan:40},{titan:240,oil:700,frag:25},{titan:700,frag:90,oil:1700}]},
@@ -443,7 +477,8 @@ const GEAR=[
  {l:'crit',n:'Zielmodul',i:'scanner',d:'Krit-Chance +4 %, Krit-Schaden +0,15',c:[{sand:150,ore:100},{ore:400,oil:200,titan:40},{titan:200,oil:500,frag:20},{titan:300,frag:50,core:2},{titan:600,frag:100,core:5}]},
  {l:'core',n:'Plasmakern',i:'core',d:'Schaden ×1,3',c:[{ore:300,oil:200,titan:50},{titan:200,oil:500,frag:25},{titan:350,frag:60,core:3},{titan:600,frag:120,core:6},{titan:1000,frag:250,core:12}]}
 ];
-GEAR.forEach(g=>g.c.forEach((c,t)=>add('gear',g.l+(t+1),`${g.n} ${['I','II','III','IV','V'][t]}`,g.i,c,12+t*22+(g.l==='boost'?4:0),g.d,t?g.l+t:null)));
+GEAR.forEach(g=>{const last=g.c[4];for(let t=5;t<10;t++){const o={};for(const k in last)o[k]=Math.ceil(last[k]*Math.pow(TN.GM,t-4));g.c.push(o);}});
+GEAR.forEach(g=>g.c.forEach((c,t)=>add('gear',g.l+(t+1),`${g.n} ${GN[t]}`,g.i,c,12+t*22+(g.l==='boost'?4:0),t<5?g.d:g.d.replace(/×[\d,]+/,'×'+(g.l==='laser'||g.l==='plate'?'1,18':g.l==='boost'?'1,05':g.l==='core'?'1,12':'1,1')),t?g.l+t:null,{pl:t<5?0:t-3})));
 add('ship','hull','Rumpf','hull',{scrap:2500,ore:500,titan:80},90,'Das Gerüst des neuen Schiffs');
 add('ship','engine','Triebwerk','engine',{ore:700,oil:600,titan:150},110,'Schub für den Start','hull');
 add('ship','nav','Navigationsmodul','nav',{sand:1800,frag:40,titan:90},120,'Braucht Sternkarte 40 %','hull',{map:40});
@@ -460,12 +495,15 @@ CRAFT.forEach(c=>{
 add('hyp','hyper','Hyperantrieb','anchor',{titan:2400,frag:500,oil:6000,ore:3500,core:6,cr:600000},300,'Setzt die 7 gefundenen Teile zusammen');
 const CK={}; CRAFT.forEach(c=>CK[c.k]=c);
 const PERKS=[
- {k:'mine',n:'Gedächtnis des Hafens',d:'+10 % Abbau-Tempo',base:1,max:20},
- {k:'dmg',n:'Kampfrausch',d:'+10 % Schaden',base:1,max:20},
- {k:'hp',n:'Panzerhaut',d:'+10 % Leben',base:1,max:20},
- {k:'loot',n:'Beutegier',d:'+15 % Credits',base:2,max:20},
- {k:'build',n:'Schnellbau',d:'−5 % Bauzeit',base:2,max:12},
- {k:'learn',n:'Lehrling',d:'+10 % Trainings-Erfahrung',base:2,max:20}
+ {k:'mine',n:'Gedächtnis des Hafens',d:'+10 % Abbau-Tempo',base:2},
+ {k:'dmg',n:'Kampfrausch',d:'+10 % Schaden',base:2},
+ {k:'hp',n:'Panzerhaut',d:'+10 % Leben',base:2},
+ {k:'loot',n:'Beutegier',d:'+15 % Credits',base:3},
+ {k:'dat',n:'Neugier',d:'+10 % Daten',base:3},
+ {k:'build',n:'Schnellbau',d:'−5 % Bauzeit je Stufe',base:3},
+ {k:'learn',n:'Lehrling',d:'+10 % Trainings-Erfahrung',base:3},
+ {k:'off',n:'Nachtwache',d:'+10 % Offline-Ertrag (Basis 25 %)',base:4},
+ {k:'echo',n:'Echo-Verstärker',d:'+8 % Echos bei jedem Neustart',base:5}
 ];
 const CB=[0,.05,.12,.22,.36];
 const ZTXT=['Dein Schiff liegt in Trümmern. Schrott gibt es hier genug.','Leuchtende Pilze, so groß wie Häuser. Zwischen den Stämmen knurrt etwas.','Der Sand ist zu Glas geschmolzen. Hier hat einmal etwas sehr Heißes eingeschlagen.','Die Schlucht atmet Hitze. Erz glüht in den Wänden.','Algen treiben auf einem schwarzen Meer, das nach Treibstoff riecht.','Ganz oben wird die Luft dünn. Titanadern ziehen sich durch das Eis.','Ein Turm, der nicht von dieser Welt ist. Er summt wie ein Wurmloch.'];
@@ -491,7 +529,7 @@ const LAB=[
   {k:'t3',n:'Datenlinse',d:'+10 % Daten je Stufe',base:45},
   {k:'t4',n:'Anomalie-Sensor',d:'Anomalien 10 % öfter, +5 s Dauer je Stufe',base:70,core:1}]}
 ];
-const labMax=nd=>nd.core?5:8;const LABK={};LAB.forEach(b=>b.n.forEach((n,i)=>{n.i=i;LABK[n.k]=n;}));
+const labMax=nd=>Infinity;const LABK={};LAB.forEach(b=>b.n.forEach((n,i)=>{n.i=i;LABK[n.k]=n;}));
 const MODS=[
  {k:'storm',n:'Dauersturm',d:'Gegner +40 % Angriff. Sand und Algentreibstoff +60 % Ertrag.',atk:1.4,y:{sand:1.6,oil:1.6}},
  {k:'ice',n:'Eiszeit',d:'Abbau 25 % langsamer, Bauzeit +15 %. Titan und Splitter ×2.',sp:.75,bt:1.15,y:{titan:2,frag:2}},
@@ -556,7 +594,7 @@ PLANTS.forEach((q,i)=>q.d=PSTAT[i%7]);
 const STATW=['Fleiß','Kraft','Glück','Härte','Weisheit','Eifer','Zielsicherheit'];
 const plantTime=k=>240*Math.pow(1.15,k);
 const ROOMS=[
- {k:'gh',n:'Gewächshaus',sub:'Hydroponik-Deck',sys:0,res:'sand',icon:'oil',col:'#1f6b3f',d:l=>`${2+l} Plätze für Growboxen`,eff:'Baue Growboxen, pflanze seltene Pflanzen an und verbessere jede Box einzeln.'},
+ {k:'gh',n:'Gewächshaus',sub:'Hydroponik-Deck',sys:0,res:'sand',icon:'oil',col:'#1f6b3f',d:l=>`${3+l} Plätze für Growboxen (bis zu 8)`,eff:'Baue Growboxen, pflanze seltene Pflanzen an und verbessere jede Box einzeln.'},
  {k:'al',n:'Alchemie-Labor',sub:'Trankwerkstatt',sys:1,res:'sand',icon:'lab',col:'#6a2f8a',d:l=>`Tränke wirken ${20*l} % länger, Brauzeit −${8*l} %`,eff:'Braue aus zwei Pflanzen einen Trank mit Boni und entdecke neue Rezepte.'},
  {k:'rc',n:'Fusionsreaktor',sub:'Maschinenraum',sys:2,res:'ore',icon:'engine',col:'#1f4f8a',d:l=>`+${8*l} % Abbau-Tempo und Drohnenleistung`,eff:'Mehr Energie für Bohrer und Drohnen.'},
  {k:'mb',n:'Regenerationskapsel',sub:'Medbucht',sys:3,res:'oil',icon:'shield',col:'#1f7a78',d:l=>`+${10*l} % Leben`,eff:'Die Kapsel flickt dich nach jedem Kampf zusammen.'},
@@ -589,7 +627,7 @@ function fresh(){
   const res={};RES.forEach(r=>res[r.k]=0);
   return {v:1,gv:VER,fuel:0,fp:{amt:0,p:0},hyp:{p:[0,0,0,0,0,0,0],done:false},herbs:{},mut:0,pots:{},act:[],rec:{},brew:null,boxes:[],reveal:null,ss:null,cr:0,data:0,res,mine,train,tools:{},veh:{},gear:{},ship:{},made:{},busy:{},
     fight:{zone:0,kills:0,hp:0,max:0,php:0,gap:0,lose:0,cleared:[],best:0,total:0,j:0,kz:[],runk:0,kind:null,aff:[],sh:0,shMax:0,wt:0,wbq:false},
-    cards:{},map:0,ap:0,perks:{},planet:1,tot:0,lastSeen:Date.now(),mis:0,logb:[],seen:{},rep:{kes:0,orb:0},stk:{},pity:0,intro:false,buff:0,lab:{},drones:[],pmod:'',core:0,st:{kills:0,elites:0,wb:0,bosses:0,mined:0,crafts:0,trades:0,anoms:0,time:0,scans:0,jumps:0},daily:null,streak:0,wbAt:{},wbK:{},oc:{cd:0,act:0},hull:100,rp:{amt:0,t:0,tot:0},expl:{},sites:{},arch:{},echo:{},tz:0,ms:{},deckOn:false,room:{},seeds:{},plants:{},newRoom:''};
+    cards:{},map:0,ap:0,rtot:0,pres:0,pbest:1,echoNote:null,perks:{},planet:1,tot:0,lastSeen:Date.now(),mis:0,logb:[],seen:{},rep:{kes:0,orb:0},stk:{},pity:0,intro:false,buff:0,lab:{},drones:[],pmod:'',core:0,st:{kills:0,elites:0,wb:0,bosses:0,mined:0,crafts:0,trades:0,anoms:0,time:0,scans:0,jumps:0},daily:null,streak:0,wbAt:{},wbK:{},oc:{cd:0,act:0},hull:100,rp:{amt:0,t:0,tot:0},expl:{},sites:{},arch:{},echo:{},tz:0,ms:{},ms20:{},deckOn:false,room:{},seeds:{},plants:{},newRoom:''};
 }
 function merge(b,o){
   if(!o||typeof o!=='object')return b;
@@ -655,14 +693,15 @@ const nFight=()=>G.drones.filter(d=>d.t==='fight').length;
 function cardLv(i){const n=G.cards[i]||0;return n>=20?4:n>=8?3:n>=3?2:n>=1?1:0;}
 function cardBon(t){let s=0;for(let i=0;i<ZONES.length;i++)if(i%4===t)s+=CB[cardLv(i)];return s;}
 function gtier(l){return G.gear[l]||0;}
-const PM=6;
+function gm(b,l){const t=gtier(l);return t<=5?Math.pow(b,t):Math.pow(b,5)*Math.pow(1+(b-1)*0.4,t-5);}
+const PM=4;
 const CE=0.5;
 function costMul(){return Math.pow(planetMul(),CE);}
-function planetMul(){return Math.pow(PM,(G.planet-1)%SYSP)*Math.pow(3,sysIdx(G.planet));}
+function planetMul(){return Math.pow(PM,G.planet-1);}
 const hf=()=>1;
 const TANK=100;
 const jumpFuel=p=>{const q=Math.max(.5,1-0.004*TRAIN_L('rep')-fx('hullR'));return Math.ceil(((p%SYSP===0)?100:30+6*((p-1)%SYSP))*q);};
-function fuelCost(n){const q=fx('repC'),cm=costMul();return {oil:Math.ceil(8*n*cm*q),cr:Math.ceil(10*n*cm*q)};}
+function fuelCost(n){const q=fx('repC'),cm=costMul();return {oil:Math.ceil(32*n*cm*q),cr:Math.ceil(30*n*cm*q)};}
 function fuelUnitT(){return 3*Math.max(0.2,1-0.06*G.drones.length-0.04*labL('t1'))*Math.max(.3,1-0.01*TRAIN_L('rep'))*fx('repT');}
 function fuelRoom(){return Math.max(0,TANK-Math.floor(G.fuel)-G.fp.amt);}
 function fuelOrder(n){n=Math.min(Math.floor(n),fuelRoom());if(n<1)return false;const c=fuelCost(n);if(!costOk({cost:c}))return false;pay({cost:c});G.fp.amt+=n;return true;}
@@ -682,36 +721,46 @@ function finishGoal(){
   if(G.fuel<need)return `Tanke Treibstoff im Raumschiff (${Math.floor(G.fuel)} / ${need})`+(G.fp.amt>0?' · Raffinerie läuft':'');
   return edge?'Starte den Hyperantrieb: Flug ins nächste Sonnensystem':`Fliege nach ${planetName(G.planet+1)}`;
 }
-function crMul(){return (1+0.15*pk('loot'))*(1+cardBon(2))*(1+0.05*TRAIN_L('int'))*(MOD().cr||1)*(1+0.04*nFight())*(1+plantB(2))*fx('cr')*gB()*(phase().storm?2:1);}
+function crMul(){return (1+0.15*pk('loot'))*(1+cardBon(2))*intM()*(MOD().cr||1)*(1+0.04*nFight())*(1+plantB(2))*fx('cr')*gB()*(phase().storm?2:1);}
 function TRAIN_L(k){return G.train[k].lv-1;}
-function trCost(o){return Math.ceil(10*Math.pow(1.38,o.lv-1)*costMul());}
-function trSum(o,n){const c0=10*Math.pow(1.38,o.lv-1)*costMul();return Math.ceil(c0*(Math.pow(1.38,n)-1)/0.38);}
-function trMaxN(o){const c0=10*Math.pow(1.38,o.lv-1)*costMul();let n=Math.max(0,Math.floor(Math.log(1+G.cr*0.38/c0)/Math.log(1.38)));while(n>0&&trSum(o,n)>G.cr)n--;return n;}
+function trCost(o){return Math.ceil(10*Math.pow(TN.TG,o.lv-1)*costMul());}
+function trSum(o,n){const c0=10*Math.pow(TN.TG,o.lv-1)*costMul();return Math.ceil(c0*(Math.pow(TN.TG,n)-1)/(TN.TG-1));}
+function trMaxN(o){const c0=10*Math.pow(TN.TG,o.lv-1)*costMul();let n=Math.max(0,Math.floor(Math.log(1+G.cr*(TN.TG-1)/c0)/Math.log(TN.TG)));while(n>0&&trSum(o,n)>G.cr)n--;return n;}
+const m20=k=>Math.floor(G.train[k].lv/20);
+const intM=()=>(1+0.05*TRAIN_L('int'))*Math.pow(1.3,m20('int'));
 function mineSpeed(){return (1+0.1*pk('mine')+0.1*labL('m2'))*(MOD().sp||1)*(1+0.08*roomL('rc'))*(phase().day?1.2:1);}
 function milestone(L){let y=1,s=1;for(const [l,t] of MS)if(L>=l){if(t==='y')y*=2;else s*=2;}return {y,s};}
 function xpNeed(L){return Math.floor(4*Math.pow(1.15,L-1));}
-function resYield(r){const m=G.mine[r.k],ms=milestone(m.lv);return r.y*(1+0.08*(m.lv-1))*ms.y*(1+0.25*(m.up||0))*(1+0.15*labL('m1'))*(1+plantB(0))*((MOD().y||{})[r.k]||1)*((r.k==='titan'||r.k==='frag')?(1+0.2*labL('m4'))*(phase().k==='frost'?1.5:1):1);}
-function upCost(i){const m=G.mine[RES[i].k];return Math.ceil(30*Math.pow(3.2,i)*Math.pow(1.6,m.up||0)*costMul());}
+function resYield(r){const m=G.mine[r.k],ms=milestone(m.lv);return r.y*(1+0.08*(m.lv-1))*ms.y*Math.pow(TN.UE,m.up||0)*(1+0.15*labL('m1'))*(1+plantB(0))*((MOD().y||{})[r.k]||1)*((r.k==='titan'||r.k==='frag')?(1+0.2*labL('m4'))*(phase().k==='frost'?1.5:1):1);}
+function upCost(i){const m=G.mine[RES[i].k];return Math.ceil(30*Math.pow(3.2,i)*Math.pow(TN.UG,m.up||0)*costMul());}
 function resTime(r){return r.t/(milestone(G.mine[r.k].lv).s*mineSpeed());}
 function pStats(){
   const fd=G.drones.reduce((a,d)=>a+(d.t==='fight'?0.08*droneRate(d):0),0);
   const dm=1+0.1*pk('dmg')+cardBon(0)+0.12*labL('c1')+fd+0.1*roomL('wf')+plantB(1), hm=1+0.1*pk('hp')+cardBon(1)+0.12*labL('c2')+0.1*roomL('mb')+plantB(3);
-  const dmg=5*Math.pow(1.13,TRAIN_L('atk'))*Math.pow(1.45,gtier('laser'))*dm*(MOD().dmg||1)*Math.pow(1.3,gtier('core'))*(G.oc&&G.oc.act>0?3:1)*fx('dmg')*gB();
-  const hp=60*Math.pow(1.13,TRAIN_L('def'))*Math.pow(1.45,gtier('plate'))*hm*fx('hp')*gB();
-  const aps=Math.min(4,(1+0.03*TRAIN_L('spd'))*Math.pow(1.12,gtier('boost'))*fx('aps'));
-  const crit=Math.min(0.75,0.1+fx('critA')+0.03*labL('c3')+0.04*gtier('crit')+0.004*TRAIN_L('crit')+plantB(6)*0.25),cmul=2+fx('cmulA')+0.02*TRAIN_L('crit')+0.15*gtier('crit');
+  const dmg=5*Math.pow(1.13,TRAIN_L('atk'))*Math.pow(1.3,m20('atk'))*gm(1.45,'laser')*dm*(MOD().dmg||1)*gm(1.3,'core')*(G.oc&&G.oc.act>0?3:1)*fx('dmg')*gB();
+  const hp=60*Math.pow(1.13,TRAIN_L('def'))*Math.pow(1.3,m20('def'))*gm(1.45,'plate')*hm*fx('hp')*gB();
+  const ar=(1+0.03*TRAIN_L('spd'))*gm(1.12,'boost')*fx('aps')*Math.pow(1.15,m20('spd')),aps=ar<=4?ar:4*Math.sqrt(ar/4);
+  const cr0=0.1+fx('critA')+0.03*labL('c3')+0.04*Math.min(5,gtier('crit'))+0.004*TRAIN_L('crit')+plantB(6)*0.25,crit=Math.min(0.75,cr0),cmul=2+fx('cmulA')+0.02*TRAIN_L('crit')+0.15*gtier('crit')+Math.max(0,cr0-0.75)*2+0.3*m20('crit');
   return {dmg,hp,aps,dps:dmg*aps,crit,cmul};
 }
+/* Gegnerstärke: log10 (Leben mal Angriff) des Zonen-Bosses, je Planet. Anfang (A) und Spanne bis zum Turm-Boss (D). Geeicht mit dem Bot, siehe RECHENMODELL.md. */
+const BF=[0,0.06,0.14,0.26,0.42,0.64,1];
+function lsA(p){const a=TN.A;return p<=a.length?a[p-1]:a[a.length-1]+(p-a.length)*(a[a.length-1]-a[a.length-2]);}
+function lsD(p){const d=TN.D;return p<=d.length?d[p-1]:d[d.length-1];}
+function lsBoss(p,z){return lsA(p)+BF[z]*lsD(p);}
+function killCr(m,z,j){return TN.CK*costMul()*(1+0.35*z)*(1+0.06*Math.min(j,19))*(m.boss?6:1)*(m.kind==='elite'?3:m.kind==='wb'?15:1)*crMul()*(m.kind==='elite'&&mech().k==='pirate'?4:1);}
 function monFor(zone,j,kind){
-  const boss=j>=20&&!kind,i=zone,ps=planetMul(),md=MOD(),names=ZONES[i].mon;
-  let hp=20*Math.pow(5.5,i)*(1+0.06*Math.min(j,19))*(boss?9:1)*ps*(md.hp||1);
-  let atk=1.5*Math.pow(3.8,i)*(1+0.02*Math.min(j,19))*(boss?1.4:1)*Math.sqrt(ps)*(md.atk||1)*(phase().night?1.25:1)*(phase().storm?1.5:1);
+  const boss=j>=20&&!kind,i=zone,Eb=Math.pow(10,lsBoss(G.planet,i)),md=MOD(),names=ZONES[i].mon;
+  const hpb=4*Math.pow(Eb,TN.EH),atb=Math.pow(Eb,1-TN.EH)/4;
+  let hp=hpb/(TN.BH*2.14)*(1+0.06*Math.min(j,19))*(boss?TN.BH:1)*(md.hp||1);
+  let atk=atb/(1.4*1.38)*(1+0.02*Math.min(j,19))*(boss?1.4:1)*(md.atk||1)*(phase().night?1.25:1)*(phase().storm?1.5:1);
   let name=boss?'Boss: '+names[0]+'-König':names[j%2],aff=[];
   if(kind==='elite'){hp*=3;atk*=1.3;name='Elite: '+names[j%2];aff=G.fight.aff||[];}
   if(kind==='wb'){hp*=40;atk*=1.8;name='Weltboss: '+names[0]+'-Urahn';aff=['shield','gift'];}
   return {boss,kind:kind||null,hp,atk,name,aff};
 }
-function addCr(x){G.cr+=x;G.tot+=x;}
+function killData(m,z){const mult=m.kind==='wb'?15:m.kind==='elite'?3:1;return (0.5+(m.boss?7.5:0))*(1+z)*(1+cardBon(3))*intM()*(1+0.1*labL('t3'))*(1+0.1*roomL('ob'))*(1+plantB(4))*(MOD().data||1)*Math.sqrt(planetMul())*mult*fx('data')*gB()*(1+0.02*TRAIN_L('star'))*(phase().night?2:1)*(phase().storm?2:1)*(1+0.1*pk('dat'));}
+function addCr(x){G.cr+=x;G.tot+=x;G.rtot=(G.rtot||0)+x;}
 function canTool(r){return !r.tool||G.tools[r.tool];}
 function zoneOpen(i){
   if(i===0)return true;
@@ -720,11 +769,12 @@ function zoneOpen(i){
 }
 function mapPct(){return Math.min(100,G.map*5);}
 function mapCost(){return Math.ceil(8*Math.pow(1.5,G.map)*Math.max(.5,1-0.01*TRAIN_L('nav'))*fx('mapC'));}
-function craftTime(c){return c.time*Math.max(0.2,1-0.05*pk('build')-0.04*labL('t1'))*(MOD().bt||1)*fx('bt')*Math.max(.6,1-0.004*TRAIN_L('fire'))*(phase().k==='frost'?1.2:1);}
+function craftTime(c){return c.time*Math.max(0.15,Math.pow(0.95,pk('build'))*Math.pow(0.96,labL('t1')))*(MOD().bt||1)*fx('bt')*Math.max(.6,1-0.004*TRAIN_L('fire'))*(phase().k==='frost'?1.2:1);}
 function has(c){return c.cat==='hyp'?G.hyp.done:c.cat==='tool'?G.tools[c.k]:c.cat==='veh'?G.veh[c.k]:c.cat==='ship'?G.ship[c.k]:G.made[c.k];}
 function reqOk(c){
   if(c.cat==='hyp')return hypParts()>=7;
   if(c.req&&!has(CK[c.req]))return false;
+  if(c.pl&&G.planet<c.pl)return false;
   return true;
 }
 const have=k=>k==='cr'?G.cr:k==='core'?G.core:G.res[k];
@@ -762,7 +812,7 @@ function tickEco(dt){
   fuelTick(dt);boxTick(dt);alchTick(dt);
   explAdd(zoneOpen(G.tz)?G.tz:0,dt*0.05);
   if(G.buff>0)G.buff=Math.max(0,G.buff-dt);
-  for(const k in BASEP){const v=G.stk[k]||0;G.stk[k]=v*(1-Math.min(1,dt*0.02));}
+  for(const k in BASEP){const v=G.stk[k]||0;G.stk[k]=v*(1-Math.min(1,dt*0.003));}
   for(const k in G.busy){
     G.busy[k]-=dt;
     if(G.busy[k]<=0){delete G.busy[k];finishCraft(CK[k]);}
@@ -770,7 +820,7 @@ function tickEco(dt){
 }
 function finishCraft(c){G.st.crafts++;sxp('fire',10);
   if(c.cat==='tool')G.tools[c.k]=true;else if(c.cat==='veh')G.veh[c.k]=true;else if(c.cat==='ship')G.ship[c.k]=true;else if(c.cat==='hyp'){G.hyp.done=true;if(!quiet)logb('Der Hyperantrieb summt. Sieben Teile, ein Sprung.',true);}
-  else{G.made[c.k]=true;const l=c.k.slice(0,-1),t=+c.k.slice(-1);G.gear[l]=Math.max(G.gear[l]||0,t);}
+  else{G.made[c.k]=true;const mm=/^([a-z]+)(\d+)$/.exec(c.k),l=mm[1],t=+mm[2];G.gear[l]=Math.max(G.gear[l]||0,t);}
   if(c.cat==='tool'&&TOOLTXT[c.k])logb(TOOLTXT[c.k]);
   if(quiet)qDone.push(c.n);else{toast(`<b>${c.n}</b> ist fertig`,'var(--mint)');banner(c.n.toUpperCase());sfx('craft');buzz(40);}
 }
@@ -781,7 +831,7 @@ const nowMs=()=>(typeof performance!=='undefined'?performance.now():Date.now());
 function spawn(full){
   const f=G.fight;f.kind=null;f.aff=[];
   if(f.wbq){f.kind='wb';f.aff=['shield','gift'];}
-  else if(f.kills>=2&&f.kills<20&&Math.random()<(mech().k==='pirate'?0.18:0.06)){f.kind='elite';f.aff=[Math.random()<.5?'shield':'gift'];}
+  else if(f.kills>=2&&f.kills<20&&Math.random()<(mech().k==='pirate'?0.1:0.035)){f.kind='elite';f.aff=[Math.random()<.5?'shield':'gift'];}
   const m=monFor(f.zone,f.kills,f.kind),mx=pStats().hp;
   f.hp=f.max=m.hp;f.sh=f.shMax=m.aff.includes('shield')?m.hp*0.6*Math.max(.3,1-.15*labL('c4')):0;f.wt=0;
   f.php=(full||!(f.php>0))?mx:Math.min(mx,f.php+mx*(0.3+fx('heal')+0.003*TRAIN_L('water')));
@@ -803,14 +853,13 @@ function tickFight(dt){
 function win(m){
   const f=G.fight,z=f.zone,st=G.st;
   {const big=m.boss||m.kind==='wb';FX.dead.push([nowMs(),z,big?0:f.kills%2,big,m.kind||'',0]);if(FX.dead.length>3)FX.dead.shift();if(big)FX.shake=.6;}
-  const cr=m.hp*0.35*crMul()*(m.kind==='elite'&&mech().k==='pirate'?4:1);addCr(cr);
-  const mult=m.kind==='wb'?15:m.kind==='elite'?3:1;
-  const dt=(0.5+(m.boss?7.5:0))*(1+z)*(1+cardBon(3))*(1+0.05*TRAIN_L('int'))*(1+0.1*labL('t3'))*(1+0.1*roomL('ob'))*(1+plantB(4))*(MOD().data||1)*Math.sqrt(planetMul())*mult*fx('data')*gB()*(1+0.02*TRAIN_L('star'))*(phase().night?2:1)*(phase().storm?2:1);G.data+=dt;sxp('water',0.3);sxp('star',m.boss?5:0.2);explAdd(z,m.boss?8:m.kind==='elite'?3:1);
+  const cr=killCr(m,z,f.kills);addCr(cr);
+  const dt=killData(m,z);G.data+=dt;sxp('water',0.3);sxp('star',m.boss?5:0.2);explAdd(z,m.boss?8:m.kind==='elite'?3:1);
   f.total++;f.runk=(f.runk||0)+1;f.best=Math.max(f.best,z);st.kills++;
   say(`${m.name} besiegt  +${fmt(cr)} Cr`);
-  if(m.kind==='elite'){st.elites++;const c=1+(Math.random()<.25?1:0);G.core+=c;toast(`<b>Elite besiegt</b><br>+${c} Elitekern${c>1?'e':''}`,'var(--r3)');sfx('scan');}
-  if(m.kind==='wb'){st.wb++;let c=3;if(!G.wbK[z]){G.wbK[z]=1;c=6;}G.core+=c;G.wbAt[z]=Date.now()+600000;f.wbq=false;toast(`<b>Weltboss besiegt!</b><br>+${c} Elitekerne`,'var(--gold)');banner('WELTBOSS BESIEGT');sfx('ok');buzz(60);logb('Der Urahn ist gefallen. Seine Kerne glühen noch.',true);}
-  const luck=Math.pow(1.25,gtier('scan'))*(MOD().scan||1)*fx('scan')*(phase().night?1.5:1);
+  if(m.kind==='elite'){st.elites++;const c=Math.random()<.4?1:0;G.core+=c;toast(`<b>Elite besiegt</b>${c?'<br>+1 Elitekern':''}`,'var(--r3)');sfx('scan');}
+  if(m.kind==='wb'){st.wb++;let c=1;if(!G.wbK[z]){G.wbK[z]=1;c=2;}G.core+=c;G.wbAt[z]=Date.now()+600000;f.wbq=false;toast(`<b>Weltboss besiegt!</b><br>+${c} Elitekerne`,'var(--gold)');banner('WELTBOSS BESIEGT');sfx('ok');buzz(60);logb('Der Urahn ist gefallen. Seine Kerne glühen noch.',true);}
+  const luck=gm(1.25,'scan')*(MOD().scan||1)*fx('scan')*(phase().night?1.5:1);
   let drop=Math.random()<Math.min(0.9,(m.boss?0.4:m.kind==='elite'?0.12:0.04)*luck)||m.kind==='wb';
   if(m.boss){if(!drop&&G.pity>=3)drop=true;G.pity=drop?0:G.pity+1;}
   if(drop){G.cards[z]=(G.cards[z]||0)+1;st.scans++;const lv=cardLv(z);toast(`Scan: <b>${ZONES[z].mon[0]}</b> (Stufe ${lv})`,'var(--r3)');say('Neuer Scan: '+ZONES[z].mon[0]);sfx('scan');}
@@ -828,13 +877,32 @@ function lose(){
   else{f.kills=Math.max(0,f.kills-5);say('Rückzug! Fünf Siege verloren.');}
   spawn(true);f.gap=1.8;
 }
+const OFFCAP=8*3600;
+const offEff=()=>0.25*(1+0.1*pk('off'));
+/* Offline: Der Kampf läuft auf der Zone weiter, in der du warst. Keine Boss- oder Elite-Siege, nur normale Gegner. */
+function offFight(sec){
+  const f=G.fight,eff=offEff();let z=f.zone;if(!zoneOpen(z))z=0;
+  const j=Math.min(19,f.kills),m=monFor(z,j,null),p=pStats();
+  const dps=p.dps*(1+p.crit*(p.cmul-1)),ttk=m.hp/Math.max(1e-9,dps);
+  if(m.atk*ttk>p.hp*0.85)return {n:0,cr:0,data:0};
+  const cyc=ttk+0.35/(1+0.25*nFight())+0.2,n=Math.floor(sec/cyc*eff);
+  if(n<1)return {n:0,cr:0,data:0};
+  let cr=0,data=0;
+  const step=Math.max(1,Math.floor(n/40));
+  for(let i=0;i<n;i+=step){const k=Math.min(step,n-i),jj=Math.min(19,j+((i+f.kills)%20)),mm=monFor(z,jj,null);cr+=killCr(mm,z,jj)*k;data+=killData(mm,z)*k;}
+  addCr(cr);G.data+=data;G.st.kills+=n;f.total+=n;f.runk=(f.runk||0)+n;f.best=Math.max(f.best,z);f.kills=Math.min(19,f.kills+n);
+  explAdd(z,n);sxp('water',0.3*n);sxp('star',0.2*n);
+  return {n,cr,data};
+}
 function offline(dt){
-  const cap=(2)*3600,eff=0.4;const used=Math.min(dt,cap),t=used*eff;
+  const used=Math.min(dt,OFFCAP),t=used*offEff();
   const before={...G.res};qDone.length=0;
-  quiet=true;const n=120;for(let i=0;i<n;i++)tickEco(t/n);if(used>t)fuelTick(used-t);quiet=false;
-  if(dt>=30){
+  quiet=true;const n=120;for(let i=0;i<n;i++)tickEco(t/n);if(used>t)fuelTick(used-t);
+  const ff=offFight(used);G.st.time+=used;quiet=false;
+  if(dt>=60){
     const rows=RES.filter(r=>G.res[r.k]>before[r.k]).map(r=>`<div class="stat"><span>${r.n}</span><b>+${fmt(G.res[r.k]-before[r.k])}</b></div>`).join('');
-    modal(`<h2>Willkommen zurück</h2><p>Du warst ${fmtDur(dt)} weg. Das Lager arbeitete ${fmtDur(used)} mit 40 % Tempo, die Raffinerie mit vollem Tempo. Der Kampf pausiert.</p>${rows}${qDone.length?`<p>Fertig gebaut: <b>${qDone.join(', ')}</b></p>`:''}`,[{t:'Weiter',m:1}]);
+    const fr=ff.n?`<div class="stat"><span>Siege (${ZONES[zoneOpen(G.fight.zone)?G.fight.zone:0].n})</span><b>${fmt(ff.n)}</b></div><div class="stat"><span>Credits</span><b>+${fmt(ff.cr)}</b></div><div class="stat"><span>Daten</span><b>+${fmt(ff.data)}</b></div>`:'';
+    modal(`<h2>Willkommen zurück</h2><p>Du warst ${fmtDur(dt)} weg${dt>OFFCAP?` (angerechnet: höchstens ${fmtDur(OFFCAP)})`:''}. Dein Lager und dein Kampf arbeiteten mit ${Math.round(offEff()*100)} % Tempo weiter, die Raffinerie mit vollem Tempo. Bosse und Elite-Gegner warten auf dich.${ff.n?'':' Dein Kampf ruhte, weil die Gegner hier zu stark für dich waren.'}</p>${fr}${rows}${qDone.length?`<p>Fertig gebaut: <b>${qDone.join(', ')}</b></p>`:''}`,[{t:'Weiter',m:1}]);
   }
 }
 
@@ -1092,16 +1160,17 @@ const setT=(e,s)=>{if(e._t!==s){e.textContent=s;e._t=s;}};
 const setW=(e,f)=>{const v=(Math.max(0,Math.min(1,f))*100).toFixed(1)+'%';if(e._w!==v){e.style.width=v;e._w=v;}};
 const setD=(b,d)=>{if(b._d!==d){b.disabled=d;b._d=d;}};
 const refs=r=>{const o={};r.querySelectorAll('[data-r]').forEach(n=>o[n.dataset.r]=n);return o;};
-const SCR=[['fight','Erkunden','rover'],['train','Skills','armor'],['mine','Bergbau','ore'],['craft','Werkbank','torch'],['drone','Hangar','drone'],['lab','Labor','lab'],['ship','Raumschiff','hull'],['deck','Schiffsdeck','engine'],['trade','Handel','coin'],['scan','Archiv','scanner'],['quest','Aufträge','star']];
+const SCR=[['fight','Erkunden','rover'],['train','Skills','armor'],['mine','Bergbau','ore'],['craft','Werkbank','torch'],['drone','Hangar','drone'],['lab','Labor','lab'],['ship','Raumschiff','hull'],['deck','Schiffsdeck','engine'],['trade','Handel','coin'],['scan','Archiv','scanner'],['echo','Echo-Kammer','star'],['quest','Aufträge','chip']];
 const upd={};SCR.forEach(([k])=>upd[k]=[]);
-let cur='fight';const railB={};
+let cur='fight';let ghOpen=false;const railB={};
 const rail=$('#rail');
 SCR.forEach(([k,n,i])=>{const b=mk('button','');b.appendChild(cp(i==='rover'?vspr('wreck',0):S[i]));b.append(n);b.appendChild(mk('i'));b.onclick=()=>show(k);rail.appendChild(b);railB[k]=b;});
-function show(k){cur=k;SCR.forEach(([id])=>{$('#s-'+id).classList.toggle('on',id===k);railB[id].classList.toggle('on',id===k);});$('#main').scrollTop=0;refresh();}
+function fitUpd(){const f=cur==='fight'||(cur==='deck'&&ghOpen);$('#main').classList.toggle('fit',f);$('#s-deck').classList.toggle('gh',cur==='deck'&&ghOpen);}
+function show(k){cur=k;fitUpd();SCR.forEach(([id])=>{$('#s-'+id).classList.toggle('on',id===k);railB[id].classList.toggle('on',id===k);});$('#main').scrollTop=0;refresh();}
 const top=$('#top');
 const planet=mk('span','',''); planet.id='planet';top.appendChild(planet);
 const topRefs={};
-[['coin','cr','Credits'],['chip','data','Daten'],['star','ap','Erinnerungen'],['core','core','Elitekerne']].forEach(([i,k,l])=>{const d=mk('div','res');d.title=l;d.appendChild(cp(S[i]));const b=mk('b');d.appendChild(b);top.appendChild(d);topRefs[k]=b;topRefs[k+'d']=d;});
+[['coin','cr','Credits'],['chip','data','Daten'],['star','ap','Echos'],['core','core','Elitekerne']].forEach(([i,k,l])=>{const d=mk('div','res');d.title=l;d.appendChild(cp(S[i]));const b=mk('b');d.appendChild(b);top.appendChild(d);topRefs[k]=b;topRefs[k+'d']=d;});
 RES.forEach(r=>{const d=mk('div','res');d.title=r.n;d.appendChild(cp(S[r.k]));const b=mk('b');d.appendChild(b);top.appendChild(d);topRefs[r.k]=b;topRefs[r.k+'d']=d;});
 {const mb=mk('button','',muted?'Ton aus':'Ton an');mb.id='mute';mb.onclick=()=>{muted=!muted;try{localStorage.setItem('strandgut-mute',muted?'1':'0');}catch(e){}mb.textContent=muted?'Ton aus':'Ton an';if(!muted){audioInit();sfx('ok');}};top.appendChild(mb);}
 function costHtml(c){return Object.keys(c).map(k=>`<span data-c="${k}" data-n="${c[k]}"></span>`).join('');}
@@ -1113,8 +1182,8 @@ function updCosts(el){el.querySelectorAll('b').forEach(b=>{const k=b.dataset.k,n
   const w=$('#s-fight');
   w.innerHTML=`<div class="fight"><div><div class="view" id="vw"><div class="hp me"><i data-r="pi"></i><em data-r="pt"></em></div><div class="hp foe"><i data-r="ei"></i><em data-r="et"></em></div><div class="mname" data-r="mn"></div></div><div class="zones" data-r="zs"></div></div>
   <div class="card"><h2 data-r="zn"></h2><div class="bar g"><i data-r="kb"></i><em data-r="kt"></em></div>
-   <div style="margin-top:.5rem"><div class="stat"><span>Schaden</span><b data-r="sd"></b></div><div class="stat"><span>Leben</span><b data-r="sl"></b></div><div class="stat"><span>Angriffe pro Sekunde</span><b data-r="sa"></b></div><div class="stat"><span>Krit-Chance und -Schaden</span><b data-r="sk"></b></div><div class="stat"><span>Gegner-Schaden pro Sekunde</span><b data-r="sg"></b></div><div class="stat"><span>Fundorte in dieser Zone</span><b data-r="sx"></b></div></div>
-   <div class="log" data-r="log"></div><button class="btn m full" data-r="oc"></button><button class="btn full" data-r="wb"></button></div></div>`;
+   <div class="sgrid"><div class="stat"><span>Schaden</span><b data-r="sd"></b></div><div class="stat"><span>Leben</span><b data-r="sl"></b></div><div class="stat"><span>Angriffe/s</span><b data-r="sa"></b></div><div class="stat"><span>Krit</span><b data-r="sk"></b></div><div class="stat"><span>Gegner-Schaden</span><b data-r="sg"></b></div><div class="stat"><span>Fundorte</span><b data-r="sx"></b></div></div>
+   <div class="log" data-r="log"></div><div class="fbtn"><button class="btn m" data-r="oc"></button><button class="btn" data-r="wb"></button></div></div></div>`;
   $('#vw',w).prepend(sc);
   const r=refs(w);
   const zb=[];
@@ -1171,12 +1240,12 @@ function skillCard(id,name,icon,sub,o,needF,yieldTxt,extra){
     const c=skillCard('m'+rs.k,rs.n,rs.k,rs.reg,m,xpNeed,'','<div class="sub" data-r="ms" style="margin-top:.3rem"></div><button class="btn full" data-r="up"></button>');
     c.insertAdjacentHTML('beforeend','<div class="badge" data-r="lk"></div>');gr.appendChild(c);const r=refs(c);
     c.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!canTool(rs))return;const n=performance.now();if(n-(c._tt||0)<200)return;c._tt=n;m.p+=resTime(rs)*0.15;});
-    r.up.onclick=()=>{const k=upCost(ri),u=m.up||0;if(canTool(rs)&&u<10&&G.cr>=k){G.cr-=k;m.up=u+1;levelFx(c,'Ausbau',m.up);sfx('ok');}};
+    r.up.onclick=()=>{const k=upCost(ri),u=m.up||0;if(canTool(rs)&&G.cr>=k){G.cr-=k;m.up=u+1;levelFx(c,'Ausbau',m.up);sfx('ok');}};
     upd.mine.push(()=>{
       const ok=canTool(rs);setT(r.sub,ZONES[ri].n);c.classList.toggle('lock',!ok);r.lk.style.display=ok?'none':'';if(rs.tool)setT(r.lk,'Braucht '+CK[rs.tool].n);
       setT(r.lv,m.lv);setW(r.x,m.xp/xpNeed(m.lv));
       const t=resTime(rs);setW(r.p,ok?m.p/t:0);setT(r.pt,ok?`+${fmt(resYield(rs))} · ${t.toFixed(1).replace('.',',')} s`:'Gesperrt');
-      {const u=m.up||0,uk=upCost(ri);setT(r.up,u>=10?'Ausbau voll':`Ausbau ${u}/10 · +25 % Ertrag · ${fmt(uk)} Cr`);setD(r.up,!ok||u>=10||G.cr<uk);}
+      {const u=m.up||0,uk=upCost(ri);setT(r.up,`Ausbau ${u} · +${Math.round((TN.UE-1)*100)} % Ertrag · ${fmt(uk)} Cr`);setD(r.up,!ok||G.cr<uk);}
       const nm=MS.find(x=>m.lv<x[0]);setT(r.ms,nm?`Lv ${nm[0]}: ${nm[1]==='y'?'Ertrag ×2':'Tempo ×2'} · Tippen beschleunigt`:'Alle Meilensteine erreicht');
     });
   });
@@ -1206,7 +1275,7 @@ function craftUpd(o,screen){
   r.bw.style.display=busy?'':'none';
   if(busy){setW(r.bi,1-G.busy[c.k]/craftTime(c));setT(r.bt,fmtDur(G.busy[c.k]));}
   r.co.style.display=done?'none':'';if(!done)updCosts(r.co);
-  const txt=done?'Gebaut':busy?'Wird gebaut':!rq?(c.req?'Gesperrt: '+CK[c.req].n:'Es fehlen Teile'):mp?`Sternkarte ${mapReqFor(c)} % nötig`:'Bauen';
+  const txt=done?'Gebaut':busy?'Wird gebaut':!rq?(c.pl&&G.planet<c.pl?'Ab Planet '+c.pl:c.req?'Gesperrt: '+CK[c.req].n:'Es fehlen Teile'):mp?`Sternkarte ${mapReqFor(c)} % nötig`:'Bauen';
   setT(r.go,txt);setD(r.go,done||busy||!rq||mp||!costOk(c));
 }
 function mapReqFor(c){return c.map||0;}
@@ -1341,7 +1410,7 @@ const Fly=(()=>{
     const o={A,B,f0:fuelBefore,f1:fuelBefore-fuelUsed,title:'PLANET ERREICHT',sub:B.pn+' · '+B.td};
     const md=MOD();
     start(drawTrip,T5,o,[[.2,()=>sfx('boss')],[T1,()=>{tone(150,0,.8,'sawtooth',.07);tone(300,0,1.2,'sawtooth',.05);}],[T2,()=>tone(900,0,.6,'sine',.05)],[T3,()=>tone(500,0,.5,'sine',.05)],[T4,fan]],()=>{
-      pnl.innerHTML=`<div class="pnl"><h2>Gelandet auf ${B.pn}!</h2><p class="sub" style="text-align:center">${B.td} · ${sysName(to)}</p><div class="bil" style="animation-delay:.2s"><span>Treibstoff verbraucht</span><b>−${fuelUsed}</b></div><div class="bil" style="animation-delay:.45s"><span>Erinnerungen</span><b>+${ap}</b></div>${md.n?`<div class="bil" style="animation-delay:.7s"><span>Planeten-Regel: ${md.n}</span><b></b></div><p class="sub">${md.d}</p>`:''}<p class="sub">Die Gegner hier sind deutlich stärker. Neue Zonen warten.</p><div class="acts" style="display:flex;margin-top:.6rem"><button class="btn m" style="flex:1" id="ovgo">Los geht's</button></div></div>`;
+      pnl.innerHTML=`<div class="pnl"><h2>Gelandet auf ${B.pn}!</h2><p class="sub" style="text-align:center">${B.td} · ${sysName(to)}</p><div class="bil" style="animation-delay:.2s"><span>Treibstoff verbraucht</span><b>−${fuelUsed}</b></div>${md.n?`<div class="bil" style="animation-delay:.7s"><span>Planeten-Regel: ${md.n}</span><b></b></div><p class="sub">${md.d}</p>`:''}<p class="sub">Die Gegner hier sind stärker. Am Anfang kommst du schnell voran, gegen Ende wird es zäh.</p><div class="acts" style="display:flex;margin-top:.6rem"><button class="btn m" style="flex:1" id="ovgo">Los geht's</button></div></div>`;
       pnl.classList.add('on');$('#ovgo',pnl).onclick=()=>closeAll(()=>{show('fight');});
       skipB.style.display='none';
     },true);
@@ -1365,7 +1434,7 @@ const Fly=(()=>{
     const cards=[
       {t:'Neues Schiffsteil',h:rm?`<canvas data-i="${rm.icon}"></canvas><b>${rm.n}</b><span>${rm.eff}</span>`:`<b>Verstärkte Räume</b><span>Alle Räume lassen sich noch weiter ausbauen.</span>`},
       {t:'Neue Welt-Regel',h:`<b>${mc.n}</b><span>${mc.d}</span>`},
-      {t:'Belohnung',h:`<b>+${rv.ap} Erinnerungen</b><span>+${rv.core||0} Elitekerne. Dazu neue Planeten, Gegner und Pflanzen im ${sysName(G.planet)}.</span>`}
+      {t:'Belohnung',h:`<b>+${rv.core||0} Elitekerne</b><span>Dazu neue Planeten, Gegner und Pflanzen im ${sysName(G.planet)}. Dein Fortschritt bleibt erhalten.</span>`}
     ];
     pnl.innerHTML=`<div class="pnl" style="width:min(44rem,100%)"><h2>Belohnungen</h2><p class="sub" style="text-align:center">Tippe auf die Karten.</p><div class="rcards">${cards.map((q,i)=>`<div class="rcard" data-k="${i}"><div><div class="fc">?<span style="font-size:.8rem">${q.t}</span></div><div class="bk">${q.h}</div></div></div>`).join('')}</div><div class="acts" style="display:flex"><button class="btn m" style="flex:1" id="ovfin" disabled>Los geht's</button></div></div>`;
     pnl.querySelectorAll('canvas[data-i]').forEach(cn=>{const im=cp(S[cn.dataset.i]);cn.width=im.width;cn.height=im.height;cn.getContext('2d').drawImage(im,0,0);});
@@ -1432,7 +1501,7 @@ function drawMap(now){
 (function(){
   const w=$('#s-ship');
   w.innerHTML=`<h2>Raumschiff</h2><div class="map"><div class="card"><div data-r="mc"></div><div class="bar s" style="height:1.4rem"><i data-r="mb"></i><em data-r="mt"></em></div><p class="sub" data-r="mx" style="margin-top:.3rem"></p><button class="btn m full" data-r="ms"></button></div>
-  <div class="card"><h2 style="font-size:.95rem">Erinnerungen</h2><div class="sub" style="margin-bottom:.4rem">Erinnerungen bekommst du bei jedem Wurmloch-Sprung, die meisten beim Systemsprung. Gib sie hier für dauerhafte Boni aus, sie bleiben für immer.</div><div data-r="pk"></div></div></div>
+  <div class="card"><h2 style="font-size:.95rem">Echo-Kammer</h2><div class="sub" style="margin-bottom:.4rem">Du kannst jederzeit neu anfangen, dein Wissen behalten und Echos sammeln. Mit Echos kaufst du dauerhafte Erinnerungen, die dich in jedem Durchlauf stärker machen.</div><button class="btn m full" data-r="eg">Zur Echo-Kammer</button></div></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Sonnensystem</h2><canvas id="ssys" width="800" height="260"></canvas><p class="sub" data-r="sn" style="margin-top:.3rem"></p></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Treibstoff</h2><div class="bar g fuelbar"><i data-r="hb"></i><em data-r="ht"></em></div><p class="sub" data-r="hx" style="margin-top:.3rem"></p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.5rem;margin-top:.4rem"><button class="btn" data-r="h1"></button><button class="btn" data-r="h3"></button><button class="btn m" data-r="h2"></button></div></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Hyperantrieb</h2><div class="hyps" data-r="hy"></div><p class="sub" data-r="hyx"></p><div data-r="hyg" style="margin-top:.4rem"></div></div>
@@ -1440,13 +1509,9 @@ function drawMap(now){
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Logbuch</h2><div class="lgb" data-r="lg"></div></div>
   <div class="card" style="margin-top:.7rem"><h2 style="font-size:.95rem">Flug</h2><p class="sub" data-r="jt"></p><button class="btn full" data-r="jump">Abflug</button></div>`;
   const r=refs(w);r.mc.appendChild(mapC);sy=$('#ssys',w);sg=sy.getContext('2d');
+  r.eg.onclick=()=>show('echo');
   r.ms.onclick=()=>{const k=mapCost();if(G.data>=k&&G.map<20){G.data-=k;G.map++;sxp('nav',12);const p=mapPct();if(MAPTXT[p]){toast(`<b>Sternkarte ${p} %:</b> ${MAPTXT[p]}`,'var(--sky)');banner(p+' %');logb(MAPTXT[p],true);sfx('scan');}}};
   const ships=CRAFT.filter(c=>c.cat==='ship').map(c=>{const o=craftCard(c);r.gr.appendChild(o.el);return o;});
-  const pks=PERKS.map(p=>{const row=mk('div','row');row.style.marginBottom='.35rem';row.innerHTML=`<div class="mid"><div class="nm"><b style="font-size:.85rem">${p.n}</b><span data-r="l"></span></div><p class="sub">${p.d}</p></div><button class="btn" data-r="b"></button>`;r.pk.appendChild(row);const q=refs(row);
-    const cost=()=>Math.ceil(p.base*Math.pow(1.35,pk(p.k)));
-    q.b.onclick=()=>{if(G.ap>=cost()&&!(p.max&&pk(p.k)>=p.max)){G.ap-=cost();G.perks[p.k]=pk(p.k)+1;}};
-    return ()=>{setT(q.l,'Lv '+pk(p.k));setT(q.b,p.max&&pk(p.k)>=p.max?'Max':cost()+' AP');setD(q.b,G.ap<cost()||(p.max&&pk(p.k)>=p.max));};});
-  const apGain=()=>8+Math.floor((G.fight.runk||0)/100)+Math.floor(mapPct()/10)+G.planet;
   const costTxt=c=>Object.keys(c).map(k=>fmt(c[k])+' '+(k==='cr'?'Cr':RK[k].n)).join(', ');
   r.h1.onclick=()=>{fuelOrder(10)&&sfx('craft');};
   r.h3.onclick=()=>{fuelOrder(25)&&sfx('craft');};
@@ -1454,8 +1519,8 @@ function drawMap(now){
   const hyps=HYPN.map((n,i)=>{const u=mk('u');u.title=n;r.hy.appendChild(u);return u;});
   const hyc=CRAFT.filter(c=>c.cat==='hyp').map(c=>{const o=craftCard(c);r.hyg.appendChild(o.el);return o;});
   function planetJump(){
-    const need=jumpFuel(G.planet),ap=2+Math.floor(mapPct()/20),from=G.planet,fb=G.fuel;
-    G.fuel-=need;G.ap+=ap;
+    const need=jumpFuel(G.planet),ap=0,from=G.planet,fb=G.fuel;
+    G.fuel-=need;
     const f=G.fight;f.zone=0;f.kills=0;f.kz=[];f.cleared=[];f.kind=null;f.aff=[];f.wbq=false;f.gap=0;f.hp=0;f.max=0;f.lose=0;f.wt=0;
     G.wbAt={};G.wbK={};G.planet++;G.pmod=modFor(G.planet);G.st.jumps++;G.tz=0;
     themeKey='';applyTheme();spawn(true);
@@ -1465,13 +1530,15 @@ function drawMap(now){
   }
   function sysBilanz(){const a=G.ss||{},st=G.st,d=k=>Math.max(0,(st[k]||0)-(a[k]||0));return {time:d('time'),kills:d('kills'),bosses:d('bosses'),elites:d('elites'),wb:d('wb'),mined:d('mined'),crafts:d('crafts'),sites:d('sites'),scans:d('scans')};}
   function systemJump(){
-    const a=apGain(),from=G.planet,bil=sysBilanz(),si=sysIdx(G.planet)+1,sysOld=sysName(G.planet);
-    const keep={ap:G.ap+a,perks:G.perks,cards:G.cards,map:Math.floor(G.map*(0.5+0.06*roomL('ob'))),planet:G.planet+1,tot:G.tot,rep:G.rep,logb:G.logb,seen:G.seen,intro:true,lab:G.lab,st:G.st,daily:G.daily,streak:G.streak,core:G.core+3,pmod:modFor(G.planet+1),deckOn:G.deckOn,room:G.room,seeds:G.seeds,plants:G.plants,oc:G.oc,arch:G.arch,echo:G.echo,boxes:G.boxes,herbs:G.herbs,mut:G.mut,pots:G.pots,act:G.act,rec:G.rec,brew:G.brew,newRoom:G.newRoom};
-    G.st.jumps++;const f=fresh();Object.assign(f,keep);f.fight.total=G.fight.total;f.fight.best=G.fight.best;
+    const from=G.planet,bil=sysBilanz(),si=sysIdx(G.planet)+1,sysOld=sysName(G.planet),need=jumpFuel(G.planet);
+    G.st.jumps++;G.fuel-=need;
     const rm=ROOMS.find(r=>r.sys===si);
-    f.reveal={bil,ap:a,core:3,from,si,sysOld,room:rm?rm.k:''};
-    f.ss=JSON.parse(JSON.stringify(f.st));
-    G=f;themeKey='';applyTheme();save();
+    const f=G.fight;f.zone=0;f.kills=0;f.kz=[];f.cleared=[];f.kind=null;f.aff=[];f.wbq=false;f.gap=0;f.hp=0;f.max=0;f.lose=0;f.wt=0;
+    G.wbAt={};G.wbK={};G.hyp={p:[0,0,0,0,0,0,0],done:false};G.core+=3;G.tz=0;
+    G.planet++;G.pmod=modFor(G.planet);
+    G.reveal={bil,core:3,from,si,sysOld,room:rm?rm.k:''};
+    G.ss=JSON.parse(JSON.stringify(G.st));
+    themeKey='';applyTheme();spawn(true);save();
     Fly.launch(from,()=>location.reload());
   }
   r.jump.onclick=()=>{
@@ -1482,11 +1549,11 @@ function drawMap(now){
     if(G.fuel<need){modal(`<h2>Tank zu leer</h2><p>Der Flug braucht <b>${need}</b> Treibstoff, im Tank sind ${Math.floor(G.fuel)}. Bestelle Treibstoff oben in der Raffinerie. Sie arbeitet auch, wenn du das Spiel schließt.</p>`,[{t:'Verstanden',m:1}]);return;}
     const nm=planetName(G.planet+1),info=`${themeFor(G.planet+1).td}${modFor(G.planet+1)?', Regel: '+MODS.find(x=>x.k===modFor(G.planet+1)).n:''}`;
     if(!edge){
-      modal(`<h2>Abflug nach ${nm}?</h2><p>Du fliegst zu <b>${nm}</b> (${info}). <b>Alles bleibt:</b> Credits, Rohstoffe, Werkzeuge, Fahrzeuge, Training, Ausrüstung, Drohnen und Forschung. Nur die Zonen des neuen Planeten musst du neu sichern, und die Gegner dort sind deutlich stärker.</p><p>Der Flug kostet <b>${need}</b> Treibstoff (Tank: ${Math.floor(G.fuel)}). Du erhältst ${2+Math.floor(mapPct()/20)} Erinnerungen.</p>`,
+      modal(`<h2>Abflug nach ${nm}?</h2><p>Du fliegst zu <b>${nm}</b> (${info}). <b>Alles bleibt:</b> Credits, Rohstoffe, Werkzeuge, Fahrzeuge, Training, Ausrüstung, Drohnen und Forschung. Nur die Zonen des neuen Planeten musst du neu sichern, und die Gegner dort sind deutlich stärker.</p><p>Der Flug kostet <b>${need}</b> Treibstoff (Tank: ${Math.floor(G.fuel)}). </p>`,
        [{t:'Abbrechen'},{t:'Abflug',m:1,fn:planetJump}]);return;
     }
-    const a=apGain(),gx=(sysIdx(G.planet)+1)%GALS===0;
-    modal(`<h2>${gx?'Galaxiensprung':'Hyperantrieb starten'}?</h2><p>Du verlässt das ${sysName(G.planet)} durch ein Wurmloch und landest bei <b>${nm}</b> in einer neuen Welt mit neuen Planeten, Gegnern und einer neuen Regel. Du erhältst <b>${a} Erinnerungen</b>. In der neuen Gegend fängst du neu an: Credits, Rohstoffe, Werkzeuge, Fahrzeuge, Training, Ausrüstung, Treibstoff, Hyperantrieb und das Schiff werden zurückgesetzt. Scans, Erinnerungen, Forschung, Schiffsräume, Growboxen, Pflanzen, Tränke und ein Teil der Sternkarte bleiben. Ein neues Schiffsteil wartet auf dich.</p>`,
+    const gx=(sysIdx(G.planet)+1)%GALS===0;
+    modal(`<h2>${gx?'Galaxiensprung':'Hyperantrieb starten'}?</h2><p>Du verlässt das ${sysName(G.planet)} durch ein Wurmloch und landest bei <b>${nm}</b> in einer neuen Welt mit neuen Planeten, Gegnern und einer neuen Regel. <b>Dein Fortschritt bleibt erhalten.</b> Nur der Hyperantrieb wird verbraucht, du brauchst im nächsten System neue Teile. Ein neues Schiffsteil wartet auf dich. Die Gegner werden wie auf jedem Planeten etwas stärker.</p><p>Der Flug kostet <b>${need}</b> Treibstoff (Tank: ${Math.floor(G.fuel)}).</p>`,
      [{t:'Abbrechen'},{t:'Starten',m:1,fn:systemJump}]);
   };
   upd.ship.push(()=>{
@@ -1500,11 +1567,10 @@ function drawMap(now){
     {const p=G.planet,nt=themeFor(p+1),md=modFor(p+1),nz=[0,1,2].map(i=>{const t=themeFor(p+1),idx=(i+(t.rep||0))%7;return t.zn?t.zn[idx]:ZB[t.perm[idx]].n;}).join(', ');
       const edge=p%SYSP===0;
       setT(r.sn,`Du bist auf ${planetName(p)} (${themeFor(p).td}), ${sysName(p)}, Galaxie ${galName(p)}. Nächstes Ziel: ${planetName(p+1)} (${nt.td})${md?', Regel: '+MODS.find(x=>x.k===md).n:''}. Erste Zonen dort: ${nz}.${edge?` Das Sonnensystem verlässt du nur mit dem fertigen Hyperantrieb (${hypParts()}/7 Teile${G.hyp.done?', zusammengebaut':''}).`:''}`);}
-    pks.forEach(f=>f());
     hyps.forEach((u,i)=>u.classList.toggle('o',!!G.hyp.p[i]));
     setT(r.hyx,G.hyp.done?'Der Hyperantrieb ist fertig. Mit vollem Tank kannst du das Sonnensystem verlassen.':`Jeder Planet liefert ein Teil, wenn du seinen Turm sicherst (${hypParts()}/7). Zusammengebaut wird der Antrieb erst auf dem letzten Planeten.`);
     {const edge=G.planet%SYSP===0,need=jumpFuel(G.planet),all=shipDone(),zc=!!G.fight.cleared[6],nc=G.fight.cleared.filter(Boolean).length;
-      setT(r.jt,!all?'Baue alle fünf Module, dann kannst du abheben.':!zc?`Sichere zuerst alle Zonen von ${planetName(G.planet)} (${nc}/7), dann kannst du abheben.`:edge&&!G.hyp.done?'Der Hyperantrieb ist noch nicht zusammengebaut.':G.fuel<need?`Der Tank ist zu leer: ${need} Treibstoff nötig, ${Math.floor(G.fuel)} da.`:edge?`Hyperantrieb bereit. Der Flug bringt dir ${apGain()} Erinnerungen, setzt aber deinen Fortschritt zurück.`:`Abflug bereit. Er kostet ${need} Treibstoff, dein Fortschritt bleibt erhalten.`);
+      setT(r.jt,!all?'Baue alle fünf Module, dann kannst du abheben.':!zc?`Sichere zuerst alle Zonen von ${planetName(G.planet)} (${nc}/7), dann kannst du abheben.`:edge&&!G.hyp.done?'Der Hyperantrieb ist noch nicht zusammengebaut.':G.fuel<need?`Der Tank ist zu leer: ${need} Treibstoff nötig, ${Math.floor(G.fuel)} da.`:edge?`Hyperantrieb bereit. Der Flug kostet ${need} Treibstoff, dein Fortschritt bleibt erhalten.`:`Abflug bereit. Er kostet ${need} Treibstoff, dein Fortschritt bleibt erhalten.`);
       setD(r.jump,!(all&&zc&&G.fuel>=need&&(!edge||G.hyp.done)));
       const fu=Math.floor(G.fuel),pend=G.fp.amt,room=fuelRoom();
       setW(r.hb,G.fuel/TANK);setT(r.ht,`Tank ${fu} / ${TANK}${pend?` · +${pend} in der Raffinerie`:''}`);
@@ -1534,7 +1600,7 @@ const FSPR={
  kes:spr(16,16,({D,R,P})=>{D(8,9,5,'#e0a63a');D(8,9,3,'#ffd978');R(5,3,2,3,'#e0a63a');R(10,3,2,3,'#e0a63a');P(6,8,'#0b1418');P(10,8,'#0b1418');R(7,11,3,1,'#8a5a30');R(4,13,3,2,'#8a5a30');R(9,13,3,2,'#8a5a30');}),
  orb:spr(16,16,({D,R,P,F})=>{F(2,12,y=>{const h=y<6?2+y*0.4:Math.max(1,4-(y-6)*0.5);return [8-h,8+h,'#9d5fd0'];});D(8,5,1,'#e6b8ff');P(6,5,'#0b1418');P(10,5,'#0b1418');R(5,12,6,1,'#6a3aa0');R(7,13,2,2,'#c77dff');})
 };
-function tprice(k,now){return BASEP[k]*planetMul()*(1+0.25*Math.sin(now/90000+RES.findIndex(x=>x.k===k)*1.7));}
+function tprice(k,now){return BASEP[k]*costMul()*(1+0.25*Math.sin(now/90000+RES.findIndex(x=>x.k===k)*1.7));}
 (function(){
   const w=$('#s-trade');w.innerHTML='<h2>Handel</h2><p class="sub" style="margin-bottom:.6rem">Verkaufe Überschuss für Credits oder kaufe Fehlendes, auch in großen Mengen. Je mehr du auf einmal verkaufst, desto stärker sinkt der Preis. Er erholt sich in Minuten wieder. Jeder Handel stärkt deinen Ruf und bringt bessere Preise.</p>';
   FOLK.forEach(F=>{
@@ -1545,20 +1611,25 @@ function tprice(k,now){return BASEP[k]*planetMul()*(1+0.25*Math.sin(now/90000+RE
       const rs=RK[k],row=mk('div','mrow');
       row.innerHTML=`<span data-r="ic"></span><span data-r="n">${rs.n}</span><b data-r="pr"></b><button class="btn" data-r="s1">×10</button><button class="btn" data-r="s2">×100</button><button class="btn" data-r="sa">Alles</button><button class="btn m" data-r="b1">Kauf ×10</button><button class="btn m" data-r="b2">×100</button><button class="btn m" data-r="bm">Max</button>`;
       r.ls.appendChild(row);const q=refs(row);q.ic.appendChild(cp(S[k]));
-      const rb=()=>Math.min(0.3,G.rep[F.k]/150);
-      const cap=()=>30000/BASEP[k]*(1+G.rep[F.k]/25)*(1+0.25*roomL('bz'));
+      const rb=()=>Math.min(0.3,G.rep[F.k]/150),cl01=x=>Math.max(0,Math.min(1,x));
+      const cap=()=>TN.MC/BASEP[k]*(1+G.rep[F.k]/60)*(1+0.25*roomL('bz'));
       const st=()=>G.stk[k]||0;
       const sBase=()=>tprice(k,Date.now())*0.85*(1+rb())*(1+0.1*labL('m3'))*(1+0.06*roomL('bz'));
       const bBase=()=>tprice(k,Date.now())*1.4*(1-rb()*0.5);
-      const calc=(n,sell,apply)=>{const steps=Math.max(1,Math.min(30,Math.ceil(n))),u=n/steps,base=sell?sBase():bBase();let s0=st(),tot=0;for(let i=0;i<steps;i++){const m=1-(sell?0.5:0.4)*Math.max(-1,Math.min(1,s0/cap()));tot+=u*base*m;s0+=sell?u:-u;}if(apply)G.stk[k]=s0;return tot;};
+      const sm_=s0=>Math.pow(0.5,Math.max(0,s0)/cap());
+      const unitP=(sell,s0)=>{const sp=sBase()*sm_(s0);return sell?sp:Math.max(bBase()*(1-0.4*cl01(s0/cap())),1.3*sp);};
+      const calc=(n,sell,apply)=>{let s0=st(),tot=0;
+        if(sell){const c=cap();tot=sBase()*c/Math.LN2*sm_(s0)*(1-Math.pow(0.5,n/c));s0+=n;}
+        else{const m=Math.min(n,s0),steps=Math.max(1,Math.min(30,Math.ceil(m))),u=m/steps;let q=s0;for(let i=0;i<steps&&m>0;i++){tot+=u*unitP(false,q);q-=u;}tot+=(n-m)*unitP(false,0);s0=Math.max(0,s0-n);}
+        if(apply)G.stk[k]=s0;return tot;};
       const locked=()=>(REPNEED[k]&&G.rep[F.k]<REPNEED[k])||!canTool(rs);
-      const sell=n=>{if(locked())return 0;n=Math.min(Math.floor(n),Math.floor(G.res[k]));if(n<1)return 0;const v=calc(n,true,true);G.res[k]-=n;addCr(v);G.rep[F.k]+=1+Math.log10(1+n)*2;G.st.trades++;sfx('tap');return v;};
-      const maxBuy=()=>{let lo=0,hi=Math.floor(G.cr/(bBase()*0.6));if(hi<1)return 0;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(calc(mid,false,false)<=G.cr)lo=mid;else hi=mid-1;}return lo;};
-      const buy=n=>{if(locked())return;n=Math.min(Math.floor(n),maxBuy());if(n<1)return;G.cr-=calc(n,false,true);G.res[k]+=n;G.rep[F.k]+=1+Math.log10(1+n)*2;G.st.trades++;sfx('tap');};
+      const sell=n=>{if(locked())return 0;n=Math.min(Math.floor(n),Math.floor(G.res[k]));if(n<1)return 0;const v=calc(n,true,true);G.res[k]-=n;addCr(v);{const t0=Date.now();if(t0-(G.repT||0)>=3000){G.repT=t0;G.rep[F.k]+=1+Math.log10(1+n)*2;}}G.st.trades++;sfx('tap');return v;};
+      const maxBuy=()=>{let lo=0,hi=Math.min(1e9,Math.floor(G.cr/(bBase()*0.6)));if(hi<1)return 0;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(calc(mid,false,false)<=G.cr)lo=mid;else hi=mid-1;}return lo;};
+      const buy=n=>{if(locked())return;n=Math.min(Math.floor(n),maxBuy());if(n<1)return;G.cr-=calc(n,false,true);G.res[k]+=n;G.st.trades++;sfx('tap');};
       q.s1.onclick=()=>sell(10);q.s2.onclick=()=>sell(100);q.sa.onclick=()=>sell(1e15);q.b1.onclick=()=>buy(10);q.b2.onclick=()=>buy(100);q.bm.onclick=()=>buy(1e15);
       return {sellAll:()=>sell(1e15),upd:()=>{
         const lk=locked(),have_=Math.floor(G.res[k]);
-        setT(q.pr,lk?(REPNEED[k]&&G.rep[F.k]<REPNEED[k]?`Ruf ${REPNEED[k]} nötig`:'Noch nicht freigeschaltet'):`${fmt(sBase()*(1-0.5*Math.max(-1,Math.min(1,st()/cap()))))} / ${fmt(bBase()*(1-0.4*Math.max(-1,Math.min(1,st()/cap()))))} Cr`);
+        setT(q.pr,lk?(REPNEED[k]&&G.rep[F.k]<REPNEED[k]?`Ruf ${REPNEED[k]} nötig`:'Noch nicht freigeschaltet'):`${fmt(unitP(true,st()))} / ${fmt(unitP(false,st()))} Cr`);
         setT(q.sa,have_>0&&!lk?`Alles · +${fmt(calc(have_,true,false))}`:'Alles');
         const mb=maxBuy();setT(q.bm,mb>0?`Max ${fmt(mb)}`:'Max');
         setD(q.s1,lk||have_<1);setD(q.s2,lk||have_<1);setD(q.sa,lk||have_<1);setD(q.b1,lk||mb<1);setD(q.b2,lk||mb<1);setD(q.bm,lk||mb<1);
@@ -1583,9 +1654,9 @@ function newDaily(prev){
   const key=dayKey();let streak=G.streak||0;
   if(prev&&prev.day){const gap=dayNum(key)-dayNum(prev.day);if(!prev.counted||gap>1)streak=0;}
   G.streak=streak;
-  let h=hashS(key);const pool=QT.slice(),q=[],lvl=Math.min(2,Math.floor(streak/2)),pm=planetMul(),mul=1+0.1*Math.min(streak,5);
+  let h=hashS(key);const pool=QT.filter(t=>!(t.k==='crafts'&&CRAFT.every(c=>has(c)))&&!(t.k==='bosses'&&G.fight.cleared.filter(Boolean).length>=7)),q=[],lvl=Math.min(2,Math.floor(streak/2)),pm=planetMul(),mul=1+0.1*Math.min(streak,5),tb=trCost(G.train.atk);
   for(let i=0;i<3;i++){const t=pool.splice(h%pool.length,1)[0];h=Math.floor(h/7)+i*13+1;const n=t.n[Math.min(lvl,t.n.length-1)];
-    q.push({k:t.k,n,base:G.st[t.k]||0,cl:false,rw:{cr:Math.ceil(600*(lvl+1)*pm*mul),data:Math.ceil(15*(lvl+1)*Math.sqrt(pm)*mul),core:i===2?1:0}});}
+    q.push({k:t.k,n,base:G.st[t.k]||0,cl:false,rw:{cr:Math.ceil(6*tb*(lvl+1)*mul),data:Math.ceil(15*(lvl+1)*Math.sqrt(pm)*mul),core:i===2&&lvl>0?1:0}});}
   return {day:key,q,counted:false};
 }
 function dailyCheck(){if(!G.daily||!G.daily.q||G.daily.day!==dayKey())G.daily=newDaily(G.daily);}
@@ -1604,7 +1675,7 @@ function claim(i){
   w.innerHTML='<h2>Hangar</h2><p class="sub" style="margin-bottom:.6rem">Drohnen bauen Rohstoffe ab (20 % eines Abbauzyklus pro Sekunde) oder locken im Kampf Gegner an: +8 % Schaden, +4 % Credits und kürzere Pausen. Ab Stufe 4 brauchen Upgrades Elitekerne.</p><div class="grid" id="dg"></div><div class="card" style="margin-top:.6rem"><div class="costs" data-r="bc"></div><button class="btn m full" data-r="buy"></button></div>';
   const r=refs(w),gr=$('#dg',w);let built=-1,bG=null,cards=[],bn=-1;
   const bcost=n=>Object.assign({cr:Math.ceil(300*Math.pow(3.4,n)*costMul())},DRC[n]);
-  const ucost=d=>{const o={cr:Math.ceil(100*Math.pow(1.9,d.lv)*costMul())};if(d.lv>=4)o.core=d.lv-3;return o;};
+  const ucost=d=>{const o={cr:Math.ceil(100*Math.pow(1.5,d.lv)*costMul())};if(d.lv>=4)o.core=Math.ceil((d.lv-3)/3);return o;};
   r.buy.onclick=()=>{const n=G.drones.length;if(n>=maxDrones())return;const c=bcost(n);if(!costOk({cost:c}))return;pay({cost:c});G.drones.push({lv:1,t:'scrap'});sfx('craft');};
   function build(){
     gr.innerHTML='';cards=[];
@@ -1614,7 +1685,7 @@ function claim(i){
       $('.ibox',c).appendChild(cp(S.drone));const q=refs(c);
       q.sel.innerHTML='<option value="fight">Kampf: Gegner anlocken</option>'+RES.map(x=>`<option value="${x.k}">Abbau: ${x.n}</option>`).join('');
       q.sel.value=d.t;q.sel.onchange=()=>{d.t=q.sel.value;};
-      q.up.onclick=()=>{const k=ucost(d);if(d.lv>=10||!costOk({cost:k}))return;pay({cost:k});d.lv++;sfx('ok');levelFx(c,'Drohne',d.lv);};
+      q.up.onclick=()=>{const k=ucost(d);if(!costOk({cost:k}))return;pay({cost:k});d.lv++;sfx('ok');levelFx(c,'Drohne',d.lv);};
       gr.appendChild(c);cards.push({c,q,d});
     });
   }
@@ -1627,8 +1698,8 @@ function claim(i){
       for(let j=1;j<q.sel.options.length;j++){const x=!canTool(RES[j-1]);if(q.sel.options[j].disabled!==x)q.sel.options[j].disabled=x;}
       if(q.sel.value!==d.t&&document.activeElement!==q.sel)q.sel.value=d.t;
       const k=ucost(d);if(c._lv!==d.lv){c._lv=d.lv;buildCosts(q.co,k);}
-      q.co.style.display=d.lv>=10?'none':'';if(d.lv<10)updCosts(q.co);
-      setT(q.up,d.lv>=10?'Max':'Verbessern');setD(q.up,d.lv>=10||!costOk({cost:k}));
+      updCosts(q.co);
+      setT(q.up,'Verbessern');setD(q.up,!costOk({cost:k}));
     });
     const n=G.drones.length;
     if(bn!==n){bn=n;r.bc.innerHTML='';if(n<maxDrones())buildCosts(r.bc,bcost(n));}
@@ -1647,16 +1718,48 @@ function claim(i){
     b.n.forEach(nd=>{
       const row=mk('div','lnode');row.innerHTML=`<div class="mid"><div class="nm"><b style="font-size:.82rem">${nd.n}</b><span data-r="l"></span></div><p class="sub">${nd.d}</p></div><button class="btn m" data-r="b"></button>`;
       const q=refs(row);c.appendChild(row);
-      const cost=()=>{const L=labL(nd.k),o={data:Math.ceil(nd.base*Math.pow(1.9,L))};if(nd.core)o.core=nd.core*(L+1);return o;};
+      const cost=()=>{const L=labL(nd.k),o={data:Math.ceil(nd.base*Math.pow(1.45,L))};if(nd.core)o.core=nd.core*Math.ceil((L+1)/2);return o;};
       const locked=()=>nd.i>0&&!labL(b.n[nd.i-1].k);
       q.b.onclick=()=>{const L=labL(nd.k),k=cost();if(L>=labMax(nd)||locked()||G.data<k.data||(k.core&&G.core<k.core))return;G.data-=k.data;if(k.core)G.core-=k.core;G.lab[nd.k]=L+1;sfx('ok');levelFx(row,nd.n,L+1);};
-      rows.push(()=>{const L=labL(nd.k),k=cost(),lk=locked();row.classList.toggle('lock',lk);setT(q.l,`Lv ${L}/${labMax(nd)}`);
-        setT(q.b,L>=labMax(nd)?'Max':lk?'Gesperrt':`${fmt(k.data)} Daten${k.core?` + ${k.core} Kern${k.core>1?'e':''}`:''}`);
+      rows.push(()=>{const L=labL(nd.k),k=cost(),lk=locked();row.classList.toggle('lock',lk);setT(q.l,`Lv ${L}`);
+        setT(q.b,lk?'Gesperrt':`${fmt(k.data)} Daten${k.core?` + ${k.core} Kern${k.core>1?'e':''}`:''}`);
         setD(q.b,L>=labMax(nd)||lk||G.data<k.data||(k.core>0&&G.core<k.core));});
     });
     gr.appendChild(c);
   });
   upd.lab.push(()=>rows.forEach(f=>f()));
+})();
+
+/* Echo-Kammer: freiwilliges Prestige */
+const echoGain=()=>Math.floor(Math.sqrt(Math.max(0,G.rtot||0)/TN.R0)*(1+0.08*pk('echo')));
+const echoNeed=n=>Math.ceil(Math.pow(n/(1+0.08*pk('echo')),2)*TN.R0);
+const perkCost=p=>Math.ceil(p.base*Math.pow(1.3,pk(p.k)));
+function prestige(){
+  const gain=echoGain();if(gain<1)return;
+  const keep={ap:G.ap+gain,pres:(G.pres||0)+1,pbest:Math.max(G.pbest||1,G.planet),perks:G.perks,cards:G.cards,tot:G.tot,rep:G.rep,logb:G.logb,seen:G.seen,intro:true,st:G.st,daily:G.daily,streak:G.streak,arch:G.arch,echo:G.echo,rec:G.rec,plants:G.plants,map:Math.floor(G.map*0.5),oc:G.oc};
+  const f=fresh();Object.assign(f,keep);f.fight.total=G.fight.total;f.fight.best=G.fight.best;
+  f.ss=JSON.parse(JSON.stringify(f.st));f.echoNote={gain,planet:G.planet,time:G.st.time-(G.rs||0)};
+  f.rs=G.st.time;
+  G=f;themeKey='';applyTheme();save();location.reload();
+}
+(function(){
+  const w=$('#s-echo');
+  w.innerHTML=`<h2>Echo-Kammer</h2><p class="sub" style="margin-bottom:.5rem">Hier hinterlässt du ein Echo von dir und fängst neu an. Dein nächstes Ich erinnert sich. Du entscheidest selbst, wann. Je weiter du in diesem Lauf gekommen bist, desto mehr Echos bekommst du (nach der Wurzel deiner verdienten Credits).</p>
+  <div class="map"><div class="card"><h2 style="font-size:.95rem">Neustart</h2><div class="stat"><span>Echos auf dem Konto</span><b data-r="ba"></b></div><div class="stat"><span>Credits in diesem Lauf</span><b data-r="rt"></b></div><div class="stat"><span>Echos bei Neustart jetzt</span><b data-r="ga"></b></div><div class="stat"><span>Nächstes Echo ab</span><b data-r="nx"></b></div><div class="stat"><span>Bisherige Neustarts</span><b data-r="pc"></b></div><p class="sub" data-r="tx" style="margin-top:.4rem"></p><button class="btn m full" data-r="go"></button></div>
+  <div class="card"><h2 style="font-size:.95rem">Was bleibt, was geht</h2><p class="sub"><b>Bleibt:</b> Echos, Erinnerungen, Scans, Archiv, Funksprüche, Rezepte, Pflanzenwissen, Handelsruf, Statistik.</p><p class="sub" style="margin-top:.3rem"><b>Geht:</b> Planeten, Credits, Rohstoffe, Werkzeuge, Fahrzeuge, Ausrüstung, Schiff, Training, Bergbau, Drohnen, Forschung, Schiffsdeck.</p></div></div>
+  <h2 style="margin-top:.7rem">Erinnerungen</h2><p class="sub" style="margin-bottom:.4rem">Kaufe mit Echos dauerhafte Erinnerungen. Sie gehen endlos weiter und wirken in jedem Durchlauf.</p><div class="grid" data-r="pk"></div>`;
+  const r=refs(w);
+  const rows=PERKS.map(p=>{const c=mk('div','card');c.innerHTML=`<div class="nm"><b style="font-size:.9rem">${p.n}</b><span data-r="l"></span></div><p class="sub">${p.d}</p><button class="btn m full" data-r="b"></button>`;r.pk.appendChild(c);const q=refs(c);
+    q.b.onclick=()=>{const k=perkCost(p);if(G.ap>=k){G.ap-=k;G.perks[p.k]=pk(p.k)+1;sfx('ok');levelFx(c,p.n,pk(p.k));}};
+    return ()=>{const k=perkCost(p);setT(q.l,'Stufe '+pk(p.k));setT(q.b,`Kaufen · ${k} Echo${k>1?'s':''}`);setD(q.b,G.ap<k);};});
+  r.go.onclick=()=>{const g=echoGain();if(g<1)return;modal(`<h2>Echo hinterlassen?</h2><p>Du startest ganz von vorn auf ${planetName(1)}. Dafür bekommst du <b>${g} Echos</b>. Scans, Archiv, Rezepte und deine Erinnerungen bleiben, alles andere wird zurückgesetzt.</p>`,[{t:'Abbrechen',m:1},{t:'Neustart',fn:prestige}]);};
+  upd.echo.push(()=>{
+    const g=echoGain();
+    setT(r.ba,fmt(G.ap));setT(r.rt,fmt(G.rtot||0));setT(r.ga,'+'+g);setT(r.nx,fmt(echoNeed(g+1))+' Cr');setT(r.pc,String(G.pres||0));
+    setT(r.tx,g<1?'Du hast noch nicht genug erreicht. Spiele weiter, bis dein erstes Echo möglich ist.':`Du bekommst ${g} Echo${g>1?'s':''}. Wenn du weiterspielst, wird jedes weitere Echo teurer. Je zäher es wird, desto eher lohnt sich ein Neustart.`);
+    setT(r.go,g<1?'Noch kein Echo möglich':`Echo hinterlassen und neu starten (+${g})`);setD(r.go,g<1);
+    rows.forEach(f=>f());
+  });
 })();
 
 /* Aufträge und Statistik */
@@ -1783,36 +1886,78 @@ function drawBoxArt(x,b,t,i){
 }
 (function(){
   const w=$('#s-deck');
-  w.innerHTML='<h2>Schiffsdeck</h2><p class="sub" style="margin-bottom:.5rem" data-r="hd"></p><div class="deckg"><div><canvas id="deckc" width="800" height="300" style="display:block;width:100%;height:auto;border-radius:.6rem;border:.18rem solid var(--ink)"></canvas><div class="card" style="margin-top:.6rem" data-r="ac"></div></div><div class="card" data-r="side"><div class="rtabs" data-r="tb"></div><div class="row"><div class="ibox" data-r="ib"></div><div class="mid"><div class="nm"><b data-r="nm"></b><span data-r="lv"></span></div><p class="sub" data-r="sb"></p><p class="sub" data-r="cu" style="color:var(--mint)"></p></div></div><p class="sub" data-r="ef" style="margin-top:.3rem"></p><div class="costs" data-r="co"></div><button class="btn m full" data-r="up"></button><div data-r="spec" style="margin-top:.7rem"></div></div></div>';
+  w.innerHTML='<div data-r="sv"><h2>Schiffsdeck</h2><p class="sub" style="margin-bottom:.5rem" data-r="hd"></p><div class="deckg"><div><canvas id="deckc" width="800" height="300" style="display:block;width:100%;height:auto;border-radius:.6rem;border:.18rem solid var(--ink)"></canvas><div class="card" style="margin-top:.6rem" data-r="ac"></div></div><div class="card" data-r="side"><div class="rtabs" data-r="tb"></div><div class="row"><div class="ibox" data-r="ib"></div><div class="mid"><div class="nm"><b data-r="nm"></b><span data-r="lv"></span></div><p class="sub" data-r="sb"></p><p class="sub" data-r="cu" style="color:var(--mint)"></p></div></div><p class="sub" data-r="ef" style="margin-top:.3rem"></p><div class="costs" data-r="co"></div><button class="btn m full" data-r="up"></button><div data-r="spec" style="margin-top:.7rem"></div></div></div></div><div class="ghv" data-r="gv" style="display:none"><div class="ghh"><button class="btn" data-r="bk">← Schiff</button><b data-r="tt"></b><span class="sub" data-r="st"></span><button class="btn m" data-r="ug"></button></div><div class="ghg" data-r="gg"></div><div class="ghp" data-r="pn" style="display:none"></div></div>';
   const r=refs(w);dk=$('#deckc',w);dg=dk.getContext('2d');
   dk.addEventListener('pointerdown',e=>{const b=dk.getBoundingClientRect(),px=(e.clientX-b.left)*800/b.width,py=(e.clientY-b.top)*300/b.height;
-    for(const rm of ROOMS){if(!roomOn(rm))continue;const [rx,ry,rw,rh]=RPOS[rm.k];if(px>=rx&&px<=rx+rw&&py>=ry&&py<=ry+rh){selRoom=rm.k;if(G.newRoom===rm.k)G.newRoom='';sfx('tap');return;}}});
+    for(const rm of ROOMS){if(!roomOn(rm))continue;const [rx,ry,rw,rh]=RPOS[rm.k];if(px>=rx&&px<=rx+rw&&py>=ry&&py<=ry+rh){selRoom=rm.k;if(G.newRoom===rm.k)G.newRoom='';sfx('tap');if(rm.k==='gh'&&roomL('gh')>0){ghOpen=true;fitUpd();}return;}}});
   const tabs={};
-  ROOMS.forEach(rm=>{const b=mk('button','',rm.n);b.onclick=()=>{selRoom=rm.k;if(G.newRoom===rm.k)G.newRoom='';sfx('tap');};r.tb.appendChild(b);tabs[rm.k]=b;});
+  ROOMS.forEach(rm=>{const b=mk('button','',rm.n);b.onclick=()=>{selRoom=rm.k;if(G.newRoom===rm.k)G.newRoom='';sfx('tap');if(rm.k==='gh'&&roomL('gh')>0){ghOpen=true;fitUpd();}};r.tb.appendChild(b);tabs[rm.k]=b;});
   r.up.onclick=()=>{const rm=RK2[selRoom],L=roomL(rm.k);if(!roomOn(rm)||L>=rcap(rm))return;const c=rcost(rm);if(!costOk({cost:c}))return;pay({cost:c});G.room[rm.k]=L+1;sfx('craft');buzz(40);toast(`<b>${rm.n}</b> Stufe ${L+1}`,'var(--mint)');banner(rm.n.toUpperCase());};
   /* Gewächshaus */
-  r.spec.innerHTML='<div data-r="gh"><p class="sub" data-r="gt" style="margin-bottom:.4rem"></p><div class="grid" data-r="bd" style="grid-template-columns:repeat(auto-fill,minmax(11rem,1fr))"></div><h2 style="font-size:.95rem;margin-top:.7rem">Pflanzen</h2><div data-r="pl"></div></div><div data-r="al"><p class="sub" data-r="at" style="margin-bottom:.4rem"></p><div class="two"><select data-r="sa"></select><select data-r="sb2"></select></div><label class="sub" style="display:flex;gap:.4rem;align-items:center;margin:.3rem 0"><input type="checkbox" data-r="mu"> <span data-r="mt"></span></label><div class="bar p" data-r="bw"><i data-r="bi"></i><em data-r="bt"></em></div><button class="btn m full" data-r="bb"></button><h2 style="font-size:.95rem;margin-top:.7rem">Tränke</h2><div data-r="pp"></div><h2 style="font-size:.95rem;margin-top:.7rem">Rezeptbuch</h2><div data-r="rb"></div></div>';
+  r.spec.innerHTML='<div data-r="gh"><button class="btn m full" data-r="ent"></button><h2 style="font-size:.95rem;margin-top:.7rem">Pflanzen</h2><div data-r="pl"></div></div><div data-r="al"><p class="sub" data-r="at" style="margin-bottom:.4rem"></p><div class="two"><select data-r="sa"></select><select data-r="sb2"></select></div><label class="sub" style="display:flex;gap:.4rem;align-items:center;margin:.3rem 0"><input type="checkbox" data-r="mu"> <span data-r="mt"></span></label><div class="bar p" data-r="bw"><i data-r="bi"></i><em data-r="bt"></em></div><button class="btn m full" data-r="bb"></button><h2 style="font-size:.95rem;margin-top:.7rem">Tränke</h2><div data-r="pp"></div><h2 style="font-size:.95rem;margin-top:.7rem">Rezeptbuch</h2><div data-r="rb"></div></div>';
   const sp=refs(r.spec);
   const plRows=PLANTS.map((p,i)=>{const d=mk('div','stat',`<span></span><b></b>`);sp.pl.appendChild(d);return {d,sp:d.firstChild,b:d.lastChild,i};});
-  let nb=-1,boxes=[],lastSeedH='',lastLM=-1;
-  function newBoxCard(){const e=mk('div','card gbox');e.style.padding='.4rem';return e;}
-  function buildBoxes(){
-    sp.bd.innerHTML='';boxes=[];
-    G.boxes.forEach((b,i)=>{
-      const e=newBoxCard();e.innerHTML=`<canvas width="168" height="120"></canvas><div class="nm" style="margin-top:.25rem"><b style="font-size:.8rem">Growbox ${i+1}</b></div><div class="bar" style="margin-top:.2rem"><i data-r="p"></i><em data-r="pt"></em></div><select data-r="sel"></select><button class="btn m full" data-r="go" style="margin-top:.2rem"></button><button class="btn full" data-r="fe" style="margin-top:.2rem"></button><div class="lanes"></div>`;
-      const z=refs(e),cv=$('canvas',e),ctx=cv.getContext('2d'),ln=$('.lanes',e);z.bs=[];
-      LANES.forEach(([key,nm])=>{const bt=mk('button','btn m');bt.onclick=()=>{if(b[key]>=laneMax())return;const c=laneCost(b,key);if(!costOk({cost:c}))return;pay({cost:c});b[key]++;sfx('craft');buzz(20);};ln.appendChild(bt);z.bs.push([key,nm,bt]);});
-      z.go.onclick=()=>{if(b.k!==null&&b.t<=0){harvest(b);}else if(b.k===null){const k=+z.sel.value;if(!(G.seeds[k]>0))return;G.seeds[k]--;b.k=k;b.tot=b.t=plantTime(k);b.f=0;sfx('tap');}};
-      z.fe.onclick=()=>{if(b.k===null||b.t<=0||b.f)return;const c=fertCost();if(!costOk({cost:c}))return;pay({cost:c});b.f=1;sfx('craft');toast('<b>Gedüngt</b><br>Diese Ernte bringt doppelt.','var(--mint)');};
-      sp.bd.appendChild(e);boxes.push({e,z,ctx,b,i});
+  /* Gewächshaus-Raum: bis zu 8 Growboxen in zwei Reihen, alles auf einem Bildschirm */
+  const gv=refs(r.gv);let selBox=-1,seedSel=-1;
+  const ghCap=()=>3+roomL('gh');
+  const pickSeed=()=>{if(seedSel>=0&&G.seeds[seedSel]>0)return seedSel;for(let k=PLANTS.length-1;k>=0;k--)if(G.seeds[k]>0)return k;return -1;};
+  gv.bk.onclick=()=>{ghOpen=false;selBox=-1;fitUpd();sfx('tap');};
+  gv.ug.onclick=()=>r.up.onclick();
+  const plantNow=(b,k)=>{if(k<0||!(G.seeds[k]>0))return;G.seeds[k]--;b.k=k;b.tot=b.t=plantTime(k);b.f=0;sfx('tap');};
+  const act=b=>{if(b.k!==null&&b.t<=0)harvest(b);else if(b.k===null)plantNow(b,pickSeed());};
+  const cells=[];
+  for(let i=0;i<8;i++){
+    const e=mk('div','gb');
+    e.innerHTML='<canvas width="168" height="120"></canvas><div class="tp" data-r="tp"></div><button class="btn gear" data-r="ge">Ausbau</button><div class="ov" data-r="ov"><div class="bar" style="margin:0"><i data-r="p"></i><em data-r="pt"></em></div><button class="btn m" data-r="go"></button></div><div class="emp" data-r="em"><p class="sub" data-r="nt"></p><div class="costs" data-r="co"></div><button class="btn m" data-r="bd"></button></div>';
+    const z=refs(e),cv=$('canvas',e);
+    cv.onclick=()=>{if(G.boxes[i]){selBox=selBox===i?-1:i;sfx('tap');}};
+    z.ge.onclick=()=>{selBox=selBox===i?-1:i;sfx('tap');};
+    z.go.onclick=()=>{const b=G.boxes[i];if(b)act(b);};
+    z.bd.onclick=()=>{const n=G.boxes.length;if(i!==n||n>=ghCap())return;const c=boxCost(n);if(!costOk({cost:c}))return;pay({cost:c});G.boxes.push({k:null,t:0,tot:0,l:0,e:0,w:0,f:0});sfx('craft');buzz(30);banner('GROWBOX');};
+    gv.gg.appendChild(e);cells.push({e,z,ctx:cv.getContext('2d'),i});
+  }
+  /* Detailfenster für eine Box */
+  gv.pn.innerHTML='<div class="card" style="width:min(30rem,100%)"><div class="nm"><b data-r="pt"></b><button class="btn" data-r="cl">Schließen</button></div><select data-r="sel" style="width:100%"></select><button class="btn m full" data-r="go"></button><button class="btn full" data-r="fe"></button><div class="lanes" data-r="ln"></div></div>';
+  const pp=refs(gv.pn);const lanes=LANES.map(([key,nm,res,d])=>{const bt=mk('button','btn m');bt.onclick=()=>{const b=G.boxes[selBox];if(!b||b[key]>=laneMax())return;const c=laneCost(b,key);if(!costOk({cost:c}))return;pay({cost:c});b[key]++;sfx('craft');buzz(20);};pp.ln.appendChild(bt);return [key,nm,d,bt];});
+  pp.cl.onclick=()=>{selBox=-1;};
+  pp.sel.onchange=()=>{seedSel=+pp.sel.value;};
+  pp.go.onclick=()=>{const b=G.boxes[selBox];if(!b)return;if(b.k===null)plantNow(b,+pp.sel.value);else if(b.t<=0)harvest(b);};
+  pp.fe.onclick=()=>{const b=G.boxes[selBox];if(!b||b.k===null||b.t<=0||b.f)return;const c=fertCost();if(!costOk({cost:c}))return;pay({cost:c});b.f=1;sfx('craft');toast('<b>Gedüngt</b><br>Diese Ernte bringt doppelt.','var(--mint)');};
+  let seedH='';
+  function ghUpd(){
+    const tm=performance.now()/1000,cap=ghCap(),L=roomL('gh'),ps=pickSeed();
+    setT(gv.tt,`Gewächshaus Stufe ${L}`);setT(gv.st,`${G.boxes.length} / ${cap} Growboxen${ps>=0?` · Samen: ${PLANTS[ps].n} (${G.seeds[ps]})`:' · keine Samen (Bosse und Elite-Gegner lassen welche fallen)'}`);
+    {const rm=RK2.gh,c=rcost(rm);const can=L<rcap(rm);gv.ug.style.display=can?'':'none';if(can){setT(gv.ug,`Ausbau · ${Object.keys(c).map(k=>fmt(c[k])+' '+(k==='cr'?'Cr':k==='core'?'Kern':RK[k].n)).join(', ')}`);setD(gv.ug,!costOk({cost:c}));}}
+    cells.forEach(({e,z,ctx,i})=>{
+      const b=G.boxes[i],isB=!!b,isNext=i===G.boxes.length&&i<cap;
+      z.ov.style.display=isB?'':'none';z.ge.style.display=isB?'':'none';z.tp.style.display=isB?'':'none';z.em.style.display=isB?'none':'';
+      e.classList.toggle('sel',selBox===i);
+      if(isB){
+        drawBoxArt(ctx,b,tm,i);
+        const ready=b.k!==null&&b.t<=0;
+        setT(z.tp,`Box ${i+1}${b.k!==null?' · '+PLANTS[b.k].n:''}`);
+        setW(z.p,b.k===null?0:1-b.t/Math.max(1,b.tot));setT(z.pt,b.k===null?'Leer':ready?'Reif':fmtDur(b.t/boxSpeed(b)));
+        setT(z.go,b.k===null?(ps>=0?'Pflanzen':'Keine Samen'):ready?'Ernten':'Wächst');setD(z.go,b.k!==null&&!ready||b.k===null&&ps<0);
+      }else{
+        ctx.clearRect(0,0,168,120);ctx.fillStyle='#0a1a20';ctx.fillRect(0,0,168,120);
+        if(isNext){const c=boxCost(i);if(z.co._n!==i){z.co._n=i;buildCosts(z.co,c);}updCosts(z.co);z.co.style.display='';z.bd.style.display='';setT(z.nt,`Neue Growbox ${i+1}`);setT(z.bd,'Bauen');setD(z.bd,!costOk({cost:c}));}
+        else{z.co.style.display='none';z.bd.style.display='none';setT(z.nt,i>=cap?'Gesperrt. Baue das Gewächshaus aus.':'Erst die Box davor bauen.');}
+      }
     });
-    const nx=G.boxes.length,cap=2+roomL('gh'),e=newBoxCard();e.style.textAlign='center';
-    e.innerHTML=`<p class="sub" style="margin:.4rem 0" data-r="nt"></p><div class="costs" data-r="co" style="justify-content:center"></div><button class="btn m full" data-r="go"></button>`;
-    const z=refs(e);z.go.onclick=()=>{const n=G.boxes.length;if(n>=2+roomL('gh'))return;const c=boxCost(n);if(!costOk({cost:c}))return;pay({cost:c});G.boxes.push({k:null,t:0,tot:0,l:0,e:0,w:0,f:0});sfx('craft');buzz(30);banner('GROWBOX');};
-    sp.bd.appendChild(e);boxes.nb={e,z,n:nx};lastLM=-1;
+    const pn=gv.pn,b=G.boxes[selBox];
+    pn.style.display=b?'flex':'none';
+    if(b){
+      const ready=b.k!==null&&b.t<=0,lm=laneMax(),sh=JSON.stringify(G.seeds);
+      setT(pp.pt,`Growbox ${selBox+1}${b.k!==null?' · '+PLANTS[b.k].n:''}`);
+      if(seedH!==sh){seedH=sh;const keep=pp.sel.value;pp.sel.innerHTML=PLANTS.map((p,k)=>(G.seeds[k]>0?`<option value="${k}">${p.n} (${G.seeds[k]})</option>`:'')).join('')||'<option value="-1">Keine Samen</option>';if(keep)pp.sel.value=keep;}
+      pp.sel.style.display=b.k===null?'':'none';
+      setT(pp.go,b.k===null?'Einpflanzen':ready?'Ernten':`Wächst · ${fmtDur(b.t/boxSpeed(b))}`);setD(pp.go,b.k!==null&&!ready||b.k===null&&!(+pp.sel.value>=0&&G.seeds[+pp.sel.value]>0));
+      const fc=fertCost();pp.fe.style.display=b.k!==null&&!ready?'':'none';setT(pp.fe,b.f?'Gedüngt':`Düngen · ${fmt(fc.cr)} Cr, ${fmt(fc.wood)} Holz`);setD(pp.fe,!!b.f||!costOk({cost:fc}));
+      lanes.forEach(([key,nm,d,bt])=>{const lv=b[key],c=laneCost(b,key);setT(bt,lv>=lm?`${nm} ${lv}/${lm}\n${d}`:`${nm} ${lv}/${lm}\n${fmt(c.cr)} Cr`);setD(bt,lv>=lm||!costOk({cost:c}));});
+    }
   }
   upd.deck.push(()=>{
-    const si=sysIdx(G.planet),unl=ROOMS.filter(roomOn);
+    const L0=roomL('gh'),si=sysIdx(G.planet),unl=ROOMS.filter(roomOn);
     setT(r.hd,`Dein Schiff im ${sysName(G.planet)}: ${unl.length} Räume. Pro Sonnensystem kommt ein neues Schiffsteil dazu, und alle Räume lassen sich weiter ausbauen. Räume, Growboxen und Tränke bleiben nach dem Wurmloch-Flug erhalten.`);
     if(!roomOn(RK2[selRoom]))selRoom='gh';
     const rm=RK2[selRoom],L=roomL(rm.k),c=rcost(rm);
@@ -1826,26 +1971,11 @@ function drawBoxArt(x,b,t,i){
     /* aktive Tränke */
     {const h=G.act.length?'<h2 style="font-size:.9rem;margin:0 0 .3rem">Aktive Tränke</h2>'+G.act.map(a=>`<div class="pot"><span>${a.name}<br><small style="color:var(--muted)">${potInfo(a.key).d}</small></span><b>${fmtDur(a.t)}</b></div>`).join(''):'<div class="sub">Keine Tränke aktiv. Das Alchemie-Labor braut aus Pflanzen Boni für dich.</div>';if(r.ac._h!==h){r.ac.innerHTML=h;r.ac._h=h;}}
     sp.gh.style.display=selRoom==='gh'?'':'none';sp.al.style.display=selRoom==='al'?'':'none';
+    if(ghOpen&&L0===0)ghOpen=false;
+    r.sv.style.display=ghOpen?'none':'';r.gv.style.display=ghOpen?'':'none';
+    if(ghOpen)ghUpd();
     if(selRoom==='gh'){
-      const cnt=G.boxes.length;
-      if(nb!==cnt||!boxes.nb){nb=cnt;buildBoxes();lastSeedH='';}
-      setT(sp.gt,roomL('gh')>0?`Jede Growbox baust und verbesserst du einzeln. Licht beschleunigt das Wachstum, Erde erhöht den Ertrag, Wasser weckt Mutationen. Spätere Pflanzen wachsen länger. Pflanze Samen ein, dünge für doppelten Ertrag und ernte Kräuter für Tränke.`:'Baue zuerst das Gewächshaus oben, dann kannst du Growboxen bauen.');
-      const sh=JSON.stringify(G.seeds),tm=performance.now()/1000,lm=laneMax();
-      boxes.forEach(({e,z,ctx,b,i})=>{
-        drawBoxArt(ctx,b,tm,i);
-        if(lastSeedH!==sh&&b.k===null){const keep=z.sel.value;z.sel.innerHTML=PLANTS.map((p,k)=>(G.seeds[k]>0?`<option value="${k}">${p.n} (${G.seeds[k]})</option>`:'')).join('')||'<option value="-1">Keine Samen</option>';if(keep)z.sel.value=keep;}
-        z.sel.style.display=b.k===null?'':'none';
-        const ready=b.k!==null&&b.t<=0;
-        setW(z.p,b.k===null?0:1-b.t/Math.max(1,b.tot));setT(z.pt,b.k===null?'Leer':ready?'Reif':`${PLANTS[b.k].n} · ${fmtDur(b.t/boxSpeed(b))}`);
-        setT(z.go,b.k===null?'Einpflanzen':ready?'Ernten':'Wächst');setD(z.go,b.k!==null&&!ready||b.k===null&&!(+z.sel.value>=0&&G.seeds[+z.sel.value]>0));
-        const fc=fertCost();z.fe.style.display=b.k!==null&&!ready?'':'none';setT(z.fe,b.f?'Gedüngt':`Düngen · ${fmt(fc.cr)} Cr, ${fmt(fc.wood)} Holz`);setD(z.fe,!!b.f||!costOk({cost:fc}));
-        z.bs.forEach(([key,nm,bt])=>{const lv=b[key],c=laneCost(b,key);setT(bt,lv>=lm?`${nm} ${lv}/${lm}`:`${nm} ${lv}/${lm} · ${fmt(c.cr)} Cr`);setD(bt,lv>=lm||!costOk({cost:c}));});
-      });
-      lastSeedH=sh;
-      if(boxes.nb){const n=G.boxes.length,cap=2+roomL('gh'),z=boxes.nb.z;
-        boxes.nb.e.style.display=roomL('gh')>0?'':'none';
-        if(n>=cap){setT(z.nt,'Alle Plätze belegt. Baue das Gewächshaus aus, um Platz für mehr Growboxen zu schaffen.');z.co.style.display='none';z.go.style.display='none';}
-        else{const c=boxCost(n);setT(z.nt,`Neue Growbox (${n+1}/${cap})`);z.co.style.display='';z.go.style.display='';if(z.co._n!==n){z.co._n=n;buildCosts(z.co,c);}updCosts(z.co);setT(z.go,'Growbox bauen');setD(z.go,!costOk({cost:c}));}}
+      setT(sp.ent,roomL('gh')>0?'Gewächshaus betreten':'Baue zuerst das Gewächshaus (Knopf oben)');setD(sp.ent,roomL('gh')<1);sp.ent.onclick=()=>{if(roomL('gh')>0){ghOpen=true;fitUpd();}};
       plRows.forEach(({d,sp:s1,b,i})=>{const show=(G.plants[i]||0)>0||(G.seeds[i]||0)>0||(G.herbs[i]||0)>0;d.style.display=show?'':'none';if(!show)return;setT(s1,`${PLANTS[i].n} (${PLANTS[i].pl}) · ${G.plants[i]||0} Ernten · Kraut ${G.herbs[i]||0} · Samen ${G.seeds[i]||0}`);setT(b,`+${Math.round(0.02*Math.min(25,G.plants[i]||0)*fx('plantM')*100)} % ${PLANTS[i].d}`);});
     }
     if(selRoom==='al'){
@@ -1904,7 +2034,7 @@ function goalUpd(){
 /* Anomalie */
 let anomT=100+Math.random()*80,anomEl=null;
 function anomTick(dt){
-  if(anomEl||!G.intro)return;anomT-=dt;if(anomT>0)return;anomT=(100+Math.random()*80)*(1-0.1*labL('t4'));
+  if(anomEl||!G.intro)return;anomT-=dt;if(anomT>0)return;anomT=(100+Math.random()*80)*Math.pow(0.9,labL('t4'));
   const b=mk('button','anom');b.appendChild(cp(S.star));b.style.left=(25+Math.random()*55)+'%';b.style.top=(30+Math.random()*40)+'%';
   b.onclick=()=>{b.remove();anomEl=null;G.buff=45+5*labL('t4');G.st.anoms++;const d=(1+G.fight.best)*3*(1+cardBon(3))*planetMul();G.data+=d;toast(`<b>Anomalie!</b> 45 s doppelter Ertrag, +${fmt(d)} Daten`,'var(--r3)');sfx('scan');buzz(30);};
   document.body.appendChild(b);anomEl=b;setTimeout(()=>{if(anomEl===b){b.remove();anomEl=null;}},25000);
@@ -1912,14 +2042,15 @@ function anomTick(dt){
 
 /* Kopfzeile */
 function refresh(){
-  dailyCheck();msCheck();
+  dailyCheck();msCheck();fitUpd();
   if(!G.deckOn&&CRAFT.filter(c=>c.cat==='ship').every(c=>G.ship[c.k])){G.deckOn=true;toast('<b>Schiffsdeck freigeschaltet!</b><br>Dein Schiff hat jetzt Räume zum Ausbauen.','var(--gold)');banner('SCHIFFSDECK');sfx('ok');logb('Das Schiff steht. Innen ist noch viel Platz, daraus lässt sich etwas machen.',true);}
   railB.deck.style.display=G.deckOn?'':'none';railB.deck.querySelector('i').classList.toggle('on',!!G.newRoom);
   {const md=MOD(),ph=phase();setT(planet,'Planet '+planetName(G.planet)+(md.n?' · '+md.n:'')+(ph.night?' · Nacht':ph.day?' · Tag':ph.storm?' · Sonnensturm':'')+(G.deckOn||shipDone()?' · Tank '+Math.floor(G.fuel):''));if(planet.title!==(md.d||''))planet.title=md.d||'';}
   setT(topRefs.core,fmt(G.core));topRefs.cored.style.display=G.core>0?'':'none';
   railB.quest.querySelector('i').classList.toggle('on',dailyClaimable());
   setT(topRefs.cr,fmt(G.cr));setT(topRefs.data,fmt(G.data));setT(topRefs.ap,fmt(G.ap));
-  topRefs.apd.style.display=G.ap>0||G.planet>1?'':'none';
+  topRefs.apd.style.display=G.ap>0||G.pres>0?'':'none';
+  railB.echo.style.display=(G.rtot>300||G.ap>0||G.pres>0)?'':'none';railB.echo.querySelector('i').classList.toggle('on',echoGain()>=Math.max(5,G.ap*0+5)&&G.pres===0);
   RES.forEach(r=>{setT(topRefs[r.k],fmt(G.res[r.k]));topRefs[r.k+'d'].classList.toggle('off',!canTool(r));});
   railB.ship.querySelector('i').classList.toggle('on',CRAFT.filter(c=>c.cat==='ship').every(c=>G.ship[c.k]));
   checkMis();goalUpd();
@@ -1953,11 +2084,11 @@ function refresh(){
   w.insertAdjacentHTML('afterbegin',`<h2>Archiv</h2><p class="sub" data-r="xah" style="margin-bottom:.5rem"></p>
   <h2 style="font-size:1rem;margin:.3rem 0">Erkundungstrupp</h2><p class="sub" data-r="xeh" style="margin-bottom:.4rem"></p><div class="grid" data-r="xeg"></div>
   <h2 style="font-size:1rem;margin:.8rem 0 .3rem">Relikte</h2><div class="card" data-r="xrg"></div>
-  <h2 style="font-size:1rem;margin:.8rem 0 .3rem">Echos früherer Gestrandeter</h2><div class="card" data-r="xec"></div>`);
+  <h2 style="font-size:1rem;margin:.8rem 0 .3rem">Funksprüche früherer Gestrandeter</h2><div class="card" data-r="xec"></div>`);
   const r=refs(w);
   const zc=ZONES.map((z,i)=>{const c=mk('div','card');c.innerHTML=`<div class="nm"><b data-r="n"></b><span data-r="s"></span></div><div class="pips" data-r="pp"></div><div class="bar g"><i data-r="p"></i><em data-r="pt"></em></div><p class="sub" data-r="x"></p><button class="btn" data-r="b"></button>`;r.xeg.appendChild(c);const q=refs(c);q.b.onclick=()=>{if(zoneOpen(i))G.tz=i;};return {c,q,i};});
   upd.scan.push(()=>{
-    setT(r.xah,`Archiv-Bonus: +${(arcB()*100).toFixed(1).replace('.',',')} % auf Schaden, Leben, Credits und Daten (${Object.keys(G.arch).length} Relikte, ${Object.keys(G.echo).length} Echos). Dein Titel: ${TITLES[titleIdx()][1]}.`);
+    setT(r.xah,`Archiv-Bonus: +${(arcB()*100).toFixed(1).replace('.',',')} % auf Schaden, Leben, Credits und Daten (${Object.keys(G.arch).length} Relikte, ${Object.keys(G.echo).length} Funksprüche). Dein Titel: ${TITLES[titleIdx()][1]}.`);
     let tot=0;for(let z=0;z<7;z++)tot+=G.sites[ek(z)]||0;
     const tz=zoneOpen(G.tz)?G.tz:0;
     setT(r.xeh,`Der Trupp erkundet ${ZONES[tz].n} (+${(0.05*explSpd()).toFixed(2).replace('.',',')} Punkte pro Sekunde). Kämpfe bringen zusätzlich Punkte. ${tot} von 35 Fundorten auf ${planetName(G.planet)} entdeckt.`);
@@ -1969,21 +2100,21 @@ function refresh(){
       const here=tz===i;setT(q.b,here?'Trupp arbeitet hier':'Trupp hierher schicken');setD(q.b,here||!open);
     });
     {let h='';const nth=sysIdx(G.planet)>=2?21:(sysIdx(G.planet)+1)*7;for(let ti=0;ti<nth;ti++){const t=themeFor(ti+1);h+=`<div style="display:flex;flex-wrap:wrap;gap:.1rem .6rem;margin-bottom:.35rem"><b style="min-width:3.4rem">${t.pn}</b>`+RELN.map((n,z)=>{const f=G.arch[ti*7+z];return `<span style="opacity:${f?1:.3};color:${f?'var(--gold)':'inherit'}">${f?'◆':'◇'} ${f?n:'???'}</span>`;}).join('')+'</div>';}if(r.xrg._h!==h){r.xrg.innerHTML=h;r.xrg._h=h;}}
-    {const ps=Object.keys(G.echo).map(Number).sort((a,b)=>a-b),h=ps.length?ps.map(p=>{const e=ECHO[(p-1)%ECHO.length];return `<div style="margin-bottom:.45rem"><b>${e[0]}</b> <span class="sub">(${planetName(p)})</span><div class="sub">„${e[1]}“</div></div>`;}).join(''):'<div class="sub">Noch keine Echos. Entdecke mindestens 10 Fundorte auf einem Planeten, dann findest du die Spur eines früheren Gestrandeten.</div>';if(r.xec._h!==h){r.xec.innerHTML=h;r.xec._h=h;}}
+    {const ps=Object.keys(G.echo).map(Number).sort((a,b)=>a-b),h=ps.length?ps.map(p=>{const e=ECHO[(p-1)%ECHO.length];return `<div style="margin-bottom:.45rem"><b>${e[0]}</b> <span class="sub">(${planetName(p)})</span><div class="sub">„${e[1]}“</div></div>`;}).join(''):'<div class="sub">Noch keine Funksprüche. Entdecke mindestens 10 Fundorte auf einem Planeten, dann empfängst du die Spur eines früheren Gestrandeten.</div>';if(r.xec._h!==h){r.xec.innerHTML=h;r.xec._h=h;}}
   });
 })();
 /* Spielstand zurücksetzen */
 (function(){
   const w=$('#s-quest');
   w.insertAdjacentHTML('beforeend','<h2 style="margin-top:.8rem">Spielstand</h2><div class="card"><p class="sub">Löscht alles und startet ganz von vorn. Das lässt sich nicht rückgängig machen.</p><button class="btn full" id="rsb" style="margin-top:.4rem;background:var(--coral)">Spielstand zurücksetzen</button></div>');
-  $('#rsb',w).onclick=()=>modal(`<h2>Spielstand zurücksetzen?</h2><p>Dein gesamter Fortschritt (Planeten, Schiff, Erinnerungen, Archiv, Fertigkeiten) wird gelöscht.</p>`,[{t:'Abbrechen',m:1},{t:'Weiter',fn:()=>modal(`<h2>Wirklich alles löschen?</h2><p>Letzte Chance: Danach startest du wieder auf dem Absturzplaneten, ganz von vorn.</p>`,[{t:'Nein, behalten',m:1},{t:'Ja, alles löschen',fn:()=>{noSave=true;try{localStorage.removeItem(KEY);}catch(e){}location.reload();}}])}]);
+  $('#rsb',w).onclick=()=>modal(`<h2>Spielstand zurücksetzen?</h2><p>Dein gesamter Fortschritt (Planeten, Schiff, Echos, Erinnerungen, Archiv, Fertigkeiten) wird gelöscht.</p>`,[{t:'Abbrechen',m:1},{t:'Weiter',fn:()=>modal(`<h2>Wirklich alles löschen?</h2><p>Letzte Chance: Danach startest du wieder auf dem Absturzplaneten, ganz von vorn.</p>`,[{t:'Nein, behalten',m:1},{t:'Ja, alles löschen',fn:()=>{noSave=true;try{localStorage.removeItem(KEY);}catch(e){}location.reload();}}])}]);
 })();
 
 /* ================= Schleife ================= */
 let lastRef=0;
 function frame(now0){
   const now=Date.now();let dt=(now-G.lastSeen)/1000;G.lastSeen=now;
-  if(dt>5)offline(dt);
+  if(dt>20)offline(dt);
   else if(dt>0){const n=Math.ceil(dt/0.2);for(let i=0;i<n;i++){tickEco(dt/n);tickFight(dt/n);}anomTick(dt);G.st.time+=dt;}
   if(cur==='fight'&&!Fly.on)scene(now0);
   if(cur==='ship'){drawMap(now0);drawSys(now0);}
@@ -1998,9 +2129,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
 show('fight');
 if(!G.ss)G.ss=JSON.parse(JSON.stringify(G.st));
 if(G.reveal)setTimeout(()=>Fly.arrive(G.reveal),200);
-else if(!G.intro&&G.tot===0){modal(`<h2>Strandgut</h2>${resetNote?'<p><b>Neue Version 9:</b> Dein Spielstand wurde für die Testphase zurückgesetzt.</p>':''}<p>Ein Wurmloch hat dein Schiff verschluckt und auf einem fremden Planeten ausgespuckt. Der Rumpf ist Schrott, aber du lebst. Dein Begleiter <b>Piep</b> piept aufgeregt.</p><p>Sammle Schrott im Bergbau (Tippen auf die Karte beschleunigt), baue Werkzeuge, besiege Fremdwesen, öffne neue Regionen und finde heraus, wo du bist. Dann baust du ein neues Schiff.</p><p class="sub">Oben siehst du immer dein nächstes Ziel.</p>`,[{t:'Los geht\'s',m:1,fn:()=>{G.intro=true;audioInit();logb('Der Absturz hat mein Schiff zerlegt. Erst mal Schrott sammeln.',true);}}]);}else G.intro=true;
+else if(G.echoNote){const n=G.echoNote;G.echoNote=null;modal(`<h2>Dein Echo hallt nach</h2><p>Du hast ein Echo hinterlassen und startest neu. Dafür bekommst du <b>${n.gain} Echos</b>. Gib sie in der Echo-Kammer für Erinnerungen aus.</p>`,[{t:'Los geht\'s',m:1,fn:()=>{G.intro=true;show('echo');}}]);}
+else if(!G.intro&&G.tot===0){modal(`<h2>Strandgut</h2>${resetNote?'<p><b>Neue Version '+VER+':</b> Dein Spielstand wurde für die Testphase zurückgesetzt.</p>':''}<p>Ein Wurmloch hat dein Schiff verschluckt und auf einem fremden Planeten ausgespuckt. Der Rumpf ist Schrott, aber du lebst. Dein Begleiter <b>Piep</b> piept aufgeregt.</p><p>Sammle Schrott im Bergbau (Tippen auf die Karte beschleunigt), baue Werkzeuge, besiege Fremdwesen, öffne neue Regionen und finde heraus, wo du bist. Dann baust du ein neues Schiff.</p><p class="sub">Oben siehst du immer dein nächstes Ziel.</p>`,[{t:'Los geht\'s',m:1,fn:()=>{G.intro=true;audioInit();logb('Der Absturz hat mein Schiff zerlegt. Erst mal Schrott sammeln.',true);}}]);}else G.intro=true;
 requestAnimationFrame(frame);
-if(location.hash==='#debug')window.__sg={get G(){return G;},set G(v){G=v;},Fly,save,applyTheme,show,pStats,monFor,spawn,fx,win,potInfo,harvest,sysIdx,themeFor,CRAFT,finishCraft,ZONES,jumpFuel,fuelOrder,phase,systemJumpHook:()=>0};
+if(location.hash==='#debug')window.__sg={get G(){return G;},set G(v){G=v;},prestige,echoGain,TN,killCr,lsBoss,trCost,perkCost,PERKS,Fly,save,applyTheme,show,pStats,monFor,spawn,fx,win,potInfo,harvest,sysIdx,themeFor,CRAFT,finishCraft,ZONES,jumpFuel,fuelOrder,phase,systemJumpHook:()=>0};
 })();
 </script>
 </body>
