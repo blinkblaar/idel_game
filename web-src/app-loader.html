@@ -11,19 +11,28 @@
 (function(){
   var REMOTE='https://blinkblaar.github.io/idel_game/game.html';
   function stamp(h){var m=/<!--sgv:(\d+)-->/.exec(h||'');return m?+m[1]:0;}
-  var UPDATER='<script>setTimeout(function(){try{'
-   +'fetch("'+REMOTE+'?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
-   +'var m=/<!--sgv:(\\d+)-->/.exec(t);if(!m||t.indexOf("</html>")<0)return;'
-   +'var c=/<!--sgv:(\\d+)-->/.exec(localStorage.getItem("sg_app_html")||"");'
-   +'if(!c||+m[1]>+c[1])localStorage.setItem("sg_app_html",t);'
-   +'}).catch(function(){});}catch(e){}},4000);<\/script>';
-  function start(html){
-    html=html.replace(/<\/body>\s*<\/html>\s*$/i,UPDATER+'</body></html>');
+  // Dieser Teil läuft im Spiel: lädt Updates und zeigt kurz an, welcher Stand läuft.
+  var UPDATER='<script>(function(){'
+   +'var R="'+REMOTE+'",S=window.__sgSrc||"?",B=window.__sgStamp||0,T0=Date.now();'
+   +'function d(s){var x=new Date(s*1000);return x.toLocaleDateString("de-DE")+" "+x.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});}'
+   +'var el=document.createElement("div");el.style.cssText="position:fixed;right:6px;bottom:4px;z-index:99999;font:10px sans-serif;color:#8fb5ba;opacity:.85;pointer-events:none;transition:opacity 1s";'
+   +'function say(t){el.textContent=t;el.style.opacity=".85";clearTimeout(say.t);say.t=setTimeout(function(){el.style.opacity="0"},12000);}'
+   +'document.body.appendChild(el);say("App-Stand: "+d(B)+" ("+S+") · prüfe Update …");'
+   +'function chk(){fetch(R+"?t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();}).then(function(t){'
+   +'var m=/<!--sgv:(\\d+)-->/.exec(t);if(!m||t.indexOf("</html>")<0)throw new Error("keine Spieldatei");'
+   +'if(+m[1]>B){localStorage.setItem("sg_app_html",t);say("Update geladen ("+d(+m[1])+")");'
+   +'if(Date.now()-T0<20000)setTimeout(function(){location.reload();},1500);}'
+   +'else say("App-Stand: "+d(B)+" ("+S+") · aktuell");'
+   +'}).catch(function(e){say("App-Stand: "+d(B)+" ("+S+") · kein Update ("+(e&&e.message||e)+")");});}'
+   +'setTimeout(chk,2500);})();<\/script>';
+  function start(html,src){
+    var st=stamp(html);
+    html=html.replace(/<\/body>\s*<\/html>\s*$/i,'<script>window.__sgSrc="'+src+'";window.__sgStamp='+st+';<\/script>'+UPDATER+'</body></html>');
     document.open();document.write(html);document.close();
   }
   fetch('game.html').then(function(r){return r.text();}).then(function(bundled){
     var cached=null;try{cached=localStorage.getItem('sg_app_html');}catch(e){}
-    start(cached&&stamp(cached)>stamp(bundled)?cached:bundled);
+    if(cached&&stamp(cached)>stamp(bundled))start(cached,'Update');else start(bundled,'eingebaut');
   });
 })();
 </script></body></html>
